@@ -1,0 +1,37 @@
+# 本机构建目录：仅存放本机说明与准备工具，不作为实际构建目录
+/build/
+
+# 运行示例输出
+/out/
+
+# 编辑器/系统杂项
+.DS_Store
+*.log
+
+# Local generation/cache directories (never source)
+/.tmp/
+/dl/
+/target/
+
+# Local workspace instructions
+AGENTS.md
+
+# 本机测试运行产物；固定回归夹具随源码维护
+/.hvigor/
+/test-results/
+/coverage/
+__pycache__/
+*.pyc
+*.hap
+*.hsp
+*.apk
+*.aar
+*.jar
+*.class
+*.dex
+*.abc
+!/tests/obj/classfile/fixtures/**/*.class
+!/tools/tests/fixtures/dex/sample.dex
+!/tests/obj/abc/sample.abc
+!/tests/obj/abc/full.abc
+!/tests/obj/abc/disassembly.abc

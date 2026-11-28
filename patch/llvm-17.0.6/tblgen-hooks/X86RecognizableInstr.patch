@@ -1,0 +1,32 @@
+--- a/X86RecognizableInstr.h
++++ b/X86RecognizableInstr.h
+@@ -349,6 +349,11 @@
+   /// \param insn   The CodeGenInstruction to be used as a source for this
+   ///               information.
+   /// \param uid    The unique ID of the instruction.
++  /// Collect operand specs for encodable parser-only target records, without
++  /// inserting their aliases in the canonical decoder's collision table.
++  static void collectParserOnlyOperands(DisassemblerTables &tables,
++                                        const CodeGenInstruction &insn,
++                                        InstrUID uid);
+   static void processInstr(DisassemblerTables &tables,
+                            const CodeGenInstruction &insn,
+                            InstrUID uid);
+--- a/X86RecognizableInstr.cpp
++++ b/X86RecognizableInstr.cpp
+@@ -158,6 +158,15 @@
+       Is64Bit = true;
+       break;
+     }
++  }
++}
++
++void RecognizableInstr::collectParserOnlyOperands(
++    DisassemblerTables &tables, const CodeGenInstruction &insn, InstrUID uid) {
++  if (insn.TheDef->isSubClassOf("X86Inst") &&
++      insn.TheDef->getValueAsBit("isAsmParserOnly") && !insn.isPseudo) {
++    RecognizableInstr I(tables, insn, uid);
++    I.emitInstructionSpecifier();
+   }
+ }
+ 

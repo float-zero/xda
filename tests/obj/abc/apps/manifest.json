@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "buildMode": "debug",
+  "product": "default",
+  "projects": [
+    {
+      "id": "weather-app",
+      "scale": "small",
+      "repository": "https://github.com/Explore-In-HMOS/weather-app.git",
+      "commit": "febdb63aa0170278ad4d858a54648b04944fd6dd",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "5.0.0(12)"
+      },
+      "modules": ["entry"],
+      "sourceFiles": 7
+    },
+    {
+      "id": "app-usage-analyzer",
+      "scale": "medium",
+      "repository": "https://github.com/1322208983/harmonyos-arkts-demo.git",
+      "commit": "9aaaa87f0da4769967476517559556db4bbbdf89",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "modules": ["entry"],
+      "sourceFiles": 20
+    },
+    {
+      "id": "focus-timer",
+      "scale": "larger",
+      "repository": "https://github.com/Explore-In-HMOS/focus-timer.git",
+      "commit": "a85cf40d86cadad7b4e1e93e88fce3a56c183fce",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "5.0.2(14)",
+        "targetSdkVersion": "5.0.2(14)"
+      },
+      "modules": ["entry"],
+      "sourceFiles": 39
+    },
+    {
+      "id": "harmonyos-games",
+      "scale": "multi-module",
+      "repository": "https://github.com/dividez/harmonyos-games.git",
+      "commit": "78482622646cb5294d06c0aab1571f31b308b24c",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "5.0.0(12)"
+      },
+      "modules": ["entry"],
+      "linkedModuleRecordPrefixes": ["com.jim.mygames.entry@basic.", "com.jim.mygames.entry@number."],
+      "sourceFiles": 15
+    },
+    {
+      "id": "linuxdo-harmony",
+      "scale": "large",
+      "repository": "https://github.com/xyuuii/linuxdo-harmony.git",
+      "commit": "3525d86a8911adfe31bf723de3801abb6b046e33",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "projectDirectory": "app",
+      "profileTemplate": "build-profile.example.json5",
+      "modules": ["entry"],
+      "sourceFiles": 65
+    },
+    {
+      "id": "chatcube",
+      "scale": "very-large",
+      "repository": "https://github.com/LongLiveY96/chatcube.git",
+      "commit": "fd729d0f5c607763adc8ce054ad29171c66c78dc",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "profileTemplate": "build-profile.json5.example",
+      "unsignedProfile": true,
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "6.1.0(23)",
+        "targetSdkVersion": "6.1.0(23)"
+      },
+      "modules": ["entry"],
+      "sourceFiles": 258
+    },
+    {
+      "id": "qingye-reader",
+      "scale": "very-large",
+      "repository": "https://github.com/wip3l/qingye-reader.git",
+      "commit": "31c847e3eee033b1ec368dae4e1c93ccd4dd7c27",
+      "license": "GPL-3.0",
+      "licenseFile": "LICENSE",
+      "unsignedProfile": true,
+      "omitUnsupportedProfileCapabilities": true,
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "6.0.0(20)"
+      },
+      "modules": ["entry"],
+      "nativeHapEntries": ["libs/arm64-v8a/libquickjs.so", "libs/x86_64/libquickjs.so"],
+      "sourceFiles": 313
+    },
+    {
+      "id": "lnga",
+      "scale": "very-large",
+      "repository": "https://github.com/apap6628114/lnga_harmony.git",
+      "commit": "8212695bc8b77a7ee84a82582afab7bbfe73b8ed",
+      "license": "GPL-2.0",
+      "licenseFile": "LICENSE",
+      "unsignedProfile": true,
+      "modules": ["entry"],
+      "sourceFiles": 365
+    },
+    {
+      "id": "linys-browser",
+      "scale": "very-large",
+      "repository": "https://github.com/awaLiny2333/LinysBrowser_NEXT.git",
+      "commit": "cc841ac62543e876989cf62cef668b54e7276e9d",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "unsignedProfile": true,
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "6.1.0(23)",
+        "targetSdkVersion": "6.1.0(23)"
+      },
+      "modules": ["home"],
+      "sourceFiles": 208
+    },
+    {
+      "id": "jingmo",
+      "scale": "very-large",
+      "repository": "https://github.com/hefengbao/jingmo-for-HarmonyOS.git",
+      "commit": "a208f3fdc95c0914749072e811301b9dfd6678d6",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "unsignedProfile": true,
+      "profileSdkVersions": {
+        "compatibleSdkVersion": "5.1.1(19)",
+        "targetSdkVersion": "6.0.1(21)"
+      },
+      "modules": ["default"],
+      "sourceFiles": 197
+    }
+  ]
+}

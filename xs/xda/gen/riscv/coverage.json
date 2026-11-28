@@ -1,0 +1,1578 @@
+{
+  "schema": 1,
+  "llvm": "17.0.6",
+  "target": "RISCV",
+  "source_digest": "recordkeeper-fnv1a32:d30ce8c9",
+  "inventory_sha256": "cc29a2cf6416a8c6a5da0a50db825043c915f44f10a4b91018e5e85208e6ce57",
+  "pack_sha256": "71afa5e2f72add0ac4a6ddc13359a59419a423572c1c180820895d7232754fed",
+  "decode_sha256": "71f629551b87897f93954760091f2893e16d51a1faa286e2be65d7597a6a3ac7",
+  "native_sha256": "d1d4ebc43f13c56bc510d9cfe277d466608b286ce89e4c3bf3fa028b57cce577",
+  "features_sha256": "80a1c615c198643b7f1f42a424f5710816e4be44e233464fd43e68a45afe0ee5",
+  "exports": [
+    {
+      "id": 10824,
+      "name": "ADD",
+      "rows": 1
+    },
+    {
+      "id": 10825,
+      "name": "ADDI",
+      "rows": 1
+    },
+    {
+      "id": 10826,
+      "name": "ADDIW",
+      "rows": 1
+    },
+    {
+      "id": 10827,
+      "name": "ADDW",
+      "rows": 1
+    },
+    {
+      "id": 10828,
+      "name": "ADD_UW",
+      "rows": 1
+    },
+    {
+      "id": 10840,
+      "name": "AMOADD_D",
+      "rows": 1
+    },
+    {
+      "id": 10841,
+      "name": "AMOADD_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10842,
+      "name": "AMOADD_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10843,
+      "name": "AMOADD_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10844,
+      "name": "AMOADD_W",
+      "rows": 1
+    },
+    {
+      "id": 10845,
+      "name": "AMOADD_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10846,
+      "name": "AMOADD_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10847,
+      "name": "AMOADD_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10848,
+      "name": "AMOAND_D",
+      "rows": 1
+    },
+    {
+      "id": 10849,
+      "name": "AMOAND_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10850,
+      "name": "AMOAND_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10851,
+      "name": "AMOAND_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10852,
+      "name": "AMOAND_W",
+      "rows": 1
+    },
+    {
+      "id": 10853,
+      "name": "AMOAND_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10854,
+      "name": "AMOAND_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10855,
+      "name": "AMOAND_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10868,
+      "name": "AMOMAXU_D",
+      "rows": 1
+    },
+    {
+      "id": 10869,
+      "name": "AMOMAXU_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10870,
+      "name": "AMOMAXU_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10871,
+      "name": "AMOMAXU_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10872,
+      "name": "AMOMAXU_W",
+      "rows": 1
+    },
+    {
+      "id": 10873,
+      "name": "AMOMAXU_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10874,
+      "name": "AMOMAXU_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10875,
+      "name": "AMOMAXU_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10876,
+      "name": "AMOMAX_D",
+      "rows": 1
+    },
+    {
+      "id": 10877,
+      "name": "AMOMAX_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10878,
+      "name": "AMOMAX_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10879,
+      "name": "AMOMAX_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10880,
+      "name": "AMOMAX_W",
+      "rows": 1
+    },
+    {
+      "id": 10881,
+      "name": "AMOMAX_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10882,
+      "name": "AMOMAX_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10883,
+      "name": "AMOMAX_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10884,
+      "name": "AMOMINU_D",
+      "rows": 1
+    },
+    {
+      "id": 10885,
+      "name": "AMOMINU_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10886,
+      "name": "AMOMINU_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10887,
+      "name": "AMOMINU_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10888,
+      "name": "AMOMINU_W",
+      "rows": 1
+    },
+    {
+      "id": 10889,
+      "name": "AMOMINU_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10890,
+      "name": "AMOMINU_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10891,
+      "name": "AMOMINU_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10892,
+      "name": "AMOMIN_D",
+      "rows": 1
+    },
+    {
+      "id": 10893,
+      "name": "AMOMIN_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10894,
+      "name": "AMOMIN_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10895,
+      "name": "AMOMIN_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10896,
+      "name": "AMOMIN_W",
+      "rows": 1
+    },
+    {
+      "id": 10897,
+      "name": "AMOMIN_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10898,
+      "name": "AMOMIN_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10899,
+      "name": "AMOMIN_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10900,
+      "name": "AMOOR_D",
+      "rows": 1
+    },
+    {
+      "id": 10901,
+      "name": "AMOOR_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10902,
+      "name": "AMOOR_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10903,
+      "name": "AMOOR_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10904,
+      "name": "AMOOR_W",
+      "rows": 1
+    },
+    {
+      "id": 10905,
+      "name": "AMOOR_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10906,
+      "name": "AMOOR_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10907,
+      "name": "AMOOR_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10908,
+      "name": "AMOSWAP_D",
+      "rows": 1
+    },
+    {
+      "id": 10909,
+      "name": "AMOSWAP_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10910,
+      "name": "AMOSWAP_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10911,
+      "name": "AMOSWAP_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10912,
+      "name": "AMOSWAP_W",
+      "rows": 1
+    },
+    {
+      "id": 10913,
+      "name": "AMOSWAP_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10914,
+      "name": "AMOSWAP_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10915,
+      "name": "AMOSWAP_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10916,
+      "name": "AMOXOR_D",
+      "rows": 1
+    },
+    {
+      "id": 10917,
+      "name": "AMOXOR_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10918,
+      "name": "AMOXOR_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10919,
+      "name": "AMOXOR_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 10920,
+      "name": "AMOXOR_W",
+      "rows": 1
+    },
+    {
+      "id": 10921,
+      "name": "AMOXOR_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 10922,
+      "name": "AMOXOR_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 10923,
+      "name": "AMOXOR_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 10924,
+      "name": "AND",
+      "rows": 1
+    },
+    {
+      "id": 10925,
+      "name": "ANDI",
+      "rows": 1
+    },
+    {
+      "id": 10926,
+      "name": "ANDN",
+      "rows": 1
+    },
+    {
+      "id": 10927,
+      "name": "AUIPC",
+      "rows": 1
+    },
+    {
+      "id": 10928,
+      "name": "BCLR",
+      "rows": 1
+    },
+    {
+      "id": 10929,
+      "name": "BCLRI",
+      "rows": 1
+    },
+    {
+      "id": 10930,
+      "name": "BEQ",
+      "rows": 1
+    },
+    {
+      "id": 10931,
+      "name": "BEXT",
+      "rows": 1
+    },
+    {
+      "id": 10932,
+      "name": "BEXTI",
+      "rows": 1
+    },
+    {
+      "id": 10933,
+      "name": "BGE",
+      "rows": 1
+    },
+    {
+      "id": 10934,
+      "name": "BGEU",
+      "rows": 1
+    },
+    {
+      "id": 10935,
+      "name": "BINV",
+      "rows": 1
+    },
+    {
+      "id": 10936,
+      "name": "BINVI",
+      "rows": 1
+    },
+    {
+      "id": 10937,
+      "name": "BLT",
+      "rows": 1
+    },
+    {
+      "id": 10938,
+      "name": "BLTU",
+      "rows": 1
+    },
+    {
+      "id": 10939,
+      "name": "BNE",
+      "rows": 1
+    },
+    {
+      "id": 10941,
+      "name": "BSET",
+      "rows": 1
+    },
+    {
+      "id": 10942,
+      "name": "BSETI",
+      "rows": 1
+    },
+    {
+      "id": 10947,
+      "name": "CLMUL",
+      "rows": 1
+    },
+    {
+      "id": 10948,
+      "name": "CLMULH",
+      "rows": 1
+    },
+    {
+      "id": 10949,
+      "name": "CLMULR",
+      "rows": 1
+    },
+    {
+      "id": 10950,
+      "name": "CLZ",
+      "rows": 1
+    },
+    {
+      "id": 10951,
+      "name": "CLZW",
+      "rows": 1
+    },
+    {
+      "id": 10960,
+      "name": "CPOP",
+      "rows": 1
+    },
+    {
+      "id": 10961,
+      "name": "CPOPW",
+      "rows": 1
+    },
+    {
+      "id": 10962,
+      "name": "CSRRC",
+      "rows": 1
+    },
+    {
+      "id": 10963,
+      "name": "CSRRCI",
+      "rows": 1
+    },
+    {
+      "id": 10964,
+      "name": "CSRRS",
+      "rows": 1
+    },
+    {
+      "id": 10965,
+      "name": "CSRRSI",
+      "rows": 1
+    },
+    {
+      "id": 10966,
+      "name": "CSRRW",
+      "rows": 1
+    },
+    {
+      "id": 10967,
+      "name": "CSRRWI",
+      "rows": 1
+    },
+    {
+      "id": 10968,
+      "name": "CTZ",
+      "rows": 1
+    },
+    {
+      "id": 10969,
+      "name": "CTZW",
+      "rows": 1
+    },
+    {
+      "id": 11006,
+      "name": "C_ADD",
+      "rows": 1
+    },
+    {
+      "id": 11007,
+      "name": "C_ADDI",
+      "rows": 1
+    },
+    {
+      "id": 11008,
+      "name": "C_ADDI16SP",
+      "rows": 1
+    },
+    {
+      "id": 11009,
+      "name": "C_ADDI4SPN",
+      "rows": 1
+    },
+    {
+      "id": 11010,
+      "name": "C_ADDIW",
+      "rows": 1
+    },
+    {
+      "id": 11013,
+      "name": "C_ADDW",
+      "rows": 1
+    },
+    {
+      "id": 11015,
+      "name": "C_AND",
+      "rows": 1
+    },
+    {
+      "id": 11016,
+      "name": "C_ANDI",
+      "rows": 1
+    },
+    {
+      "id": 11017,
+      "name": "C_BEQZ",
+      "rows": 1
+    },
+    {
+      "id": 11018,
+      "name": "C_BNEZ",
+      "rows": 1
+    },
+    {
+      "id": 11019,
+      "name": "C_EBREAK",
+      "rows": 1
+    },
+    {
+      "id": 11020,
+      "name": "C_FLD",
+      "rows": 1
+    },
+    {
+      "id": 11021,
+      "name": "C_FLDSP",
+      "rows": 1
+    },
+    {
+      "id": 11022,
+      "name": "C_FLW",
+      "rows": 1
+    },
+    {
+      "id": 11023,
+      "name": "C_FLWSP",
+      "rows": 1
+    },
+    {
+      "id": 11024,
+      "name": "C_FSD",
+      "rows": 1
+    },
+    {
+      "id": 11025,
+      "name": "C_FSDSP",
+      "rows": 1
+    },
+    {
+      "id": 11026,
+      "name": "C_FSW",
+      "rows": 1
+    },
+    {
+      "id": 11027,
+      "name": "C_FSWSP",
+      "rows": 1
+    },
+    {
+      "id": 11028,
+      "name": "C_J",
+      "rows": 1
+    },
+    {
+      "id": 11029,
+      "name": "C_JAL",
+      "rows": 1
+    },
+    {
+      "id": 11030,
+      "name": "C_JALR",
+      "rows": 1
+    },
+    {
+      "id": 11031,
+      "name": "C_JR",
+      "rows": 1
+    },
+    {
+      "id": 11033,
+      "name": "C_LD",
+      "rows": 1
+    },
+    {
+      "id": 11034,
+      "name": "C_LDSP",
+      "rows": 1
+    },
+    {
+      "id": 11037,
+      "name": "C_LI",
+      "rows": 1
+    },
+    {
+      "id": 11039,
+      "name": "C_LUI",
+      "rows": 1
+    },
+    {
+      "id": 11041,
+      "name": "C_LW",
+      "rows": 1
+    },
+    {
+      "id": 11042,
+      "name": "C_LWSP",
+      "rows": 1
+    },
+    {
+      "id": 11044,
+      "name": "C_MV",
+      "rows": 1
+    },
+    {
+      "id": 11046,
+      "name": "C_NOP",
+      "rows": 1
+    },
+    {
+      "id": 11049,
+      "name": "C_OR",
+      "rows": 1
+    },
+    {
+      "id": 11051,
+      "name": "C_SD",
+      "rows": 1
+    },
+    {
+      "id": 11052,
+      "name": "C_SDSP",
+      "rows": 1
+    },
+    {
+      "id": 11056,
+      "name": "C_SLLI",
+      "rows": 1
+    },
+    {
+      "id": 11059,
+      "name": "C_SRAI",
+      "rows": 1
+    },
+    {
+      "id": 11061,
+      "name": "C_SRLI",
+      "rows": 1
+    },
+    {
+      "id": 11063,
+      "name": "C_SUB",
+      "rows": 1
+    },
+    {
+      "id": 11064,
+      "name": "C_SUBW",
+      "rows": 1
+    },
+    {
+      "id": 11065,
+      "name": "C_SW",
+      "rows": 1
+    },
+    {
+      "id": 11066,
+      "name": "C_SWSP",
+      "rows": 1
+    },
+    {
+      "id": 11067,
+      "name": "C_UNIMP",
+      "rows": 1
+    },
+    {
+      "id": 11068,
+      "name": "C_XOR",
+      "rows": 1
+    },
+    {
+      "id": 11072,
+      "name": "DIV",
+      "rows": 1
+    },
+    {
+      "id": 11073,
+      "name": "DIVU",
+      "rows": 1
+    },
+    {
+      "id": 11074,
+      "name": "DIVUW",
+      "rows": 1
+    },
+    {
+      "id": 11075,
+      "name": "DIVW",
+      "rows": 1
+    },
+    {
+      "id": 11077,
+      "name": "EBREAK",
+      "rows": 1
+    },
+    {
+      "id": 11078,
+      "name": "ECALL",
+      "rows": 1
+    },
+    {
+      "id": 11079,
+      "name": "FADD_D",
+      "rows": 1
+    },
+    {
+      "id": 11084,
+      "name": "FADD_S",
+      "rows": 1
+    },
+    {
+      "id": 11086,
+      "name": "FCLASS_D",
+      "rows": 1
+    },
+    {
+      "id": 11091,
+      "name": "FCLASS_S",
+      "rows": 1
+    },
+    {
+      "id": 11098,
+      "name": "FCVT_D_L",
+      "rows": 1
+    },
+    {
+      "id": 11099,
+      "name": "FCVT_D_LU",
+      "rows": 1
+    },
+    {
+      "id": 11102,
+      "name": "FCVT_D_S",
+      "rows": 1
+    },
+    {
+      "id": 11105,
+      "name": "FCVT_D_W",
+      "rows": 1
+    },
+    {
+      "id": 11106,
+      "name": "FCVT_D_WU",
+      "rows": 1
+    },
+    {
+      "id": 11124,
+      "name": "FCVT_LU_D",
+      "rows": 1
+    },
+    {
+      "id": 11128,
+      "name": "FCVT_LU_S",
+      "rows": 1
+    },
+    {
+      "id": 11130,
+      "name": "FCVT_L_D",
+      "rows": 1
+    },
+    {
+      "id": 11134,
+      "name": "FCVT_L_S",
+      "rows": 1
+    },
+    {
+      "id": 11137,
+      "name": "FCVT_S_D",
+      "rows": 1
+    },
+    {
+      "id": 11142,
+      "name": "FCVT_S_L",
+      "rows": 1
+    },
+    {
+      "id": 11143,
+      "name": "FCVT_S_LU",
+      "rows": 1
+    },
+    {
+      "id": 11146,
+      "name": "FCVT_S_W",
+      "rows": 1
+    },
+    {
+      "id": 11147,
+      "name": "FCVT_S_WU",
+      "rows": 1
+    },
+    {
+      "id": 11150,
+      "name": "FCVT_WU_D",
+      "rows": 1
+    },
+    {
+      "id": 11155,
+      "name": "FCVT_WU_S",
+      "rows": 1
+    },
+    {
+      "id": 11157,
+      "name": "FCVT_W_D",
+      "rows": 1
+    },
+    {
+      "id": 11162,
+      "name": "FCVT_W_S",
+      "rows": 1
+    },
+    {
+      "id": 11164,
+      "name": "FDIV_D",
+      "rows": 1
+    },
+    {
+      "id": 11169,
+      "name": "FDIV_S",
+      "rows": 1
+    },
+    {
+      "id": 11171,
+      "name": "FENCE",
+      "rows": 1
+    },
+    {
+      "id": 11172,
+      "name": "FENCE_I",
+      "rows": 1
+    },
+    {
+      "id": 11173,
+      "name": "FENCE_TSO",
+      "rows": 1
+    },
+    {
+      "id": 11174,
+      "name": "FEQ_D",
+      "rows": 1
+    },
+    {
+      "id": 11179,
+      "name": "FEQ_S",
+      "rows": 1
+    },
+    {
+      "id": 11181,
+      "name": "FLD",
+      "rows": 1
+    },
+    {
+      "id": 11185,
+      "name": "FLE_D",
+      "rows": 1
+    },
+    {
+      "id": 11190,
+      "name": "FLE_S",
+      "rows": 1
+    },
+    {
+      "id": 11199,
+      "name": "FLT_D",
+      "rows": 1
+    },
+    {
+      "id": 11204,
+      "name": "FLT_S",
+      "rows": 1
+    },
+    {
+      "id": 11206,
+      "name": "FLW",
+      "rows": 1
+    },
+    {
+      "id": 11207,
+      "name": "FMADD_D",
+      "rows": 1
+    },
+    {
+      "id": 11212,
+      "name": "FMADD_S",
+      "rows": 1
+    },
+    {
+      "id": 11217,
+      "name": "FMAX_D",
+      "rows": 1
+    },
+    {
+      "id": 11222,
+      "name": "FMAX_S",
+      "rows": 1
+    },
+    {
+      "id": 11227,
+      "name": "FMIN_D",
+      "rows": 1
+    },
+    {
+      "id": 11232,
+      "name": "FMIN_S",
+      "rows": 1
+    },
+    {
+      "id": 11234,
+      "name": "FMSUB_D",
+      "rows": 1
+    },
+    {
+      "id": 11239,
+      "name": "FMSUB_S",
+      "rows": 1
+    },
+    {
+      "id": 11241,
+      "name": "FMUL_D",
+      "rows": 1
+    },
+    {
+      "id": 11246,
+      "name": "FMUL_S",
+      "rows": 1
+    },
+    {
+      "id": 11250,
+      "name": "FMV_D_X",
+      "rows": 1
+    },
+    {
+      "id": 11252,
+      "name": "FMV_W_X",
+      "rows": 1
+    },
+    {
+      "id": 11253,
+      "name": "FMV_X_D",
+      "rows": 1
+    },
+    {
+      "id": 11255,
+      "name": "FMV_X_W",
+      "rows": 1
+    },
+    {
+      "id": 11257,
+      "name": "FNMADD_D",
+      "rows": 1
+    },
+    {
+      "id": 11262,
+      "name": "FNMADD_S",
+      "rows": 1
+    },
+    {
+      "id": 11264,
+      "name": "FNMSUB_D",
+      "rows": 1
+    },
+    {
+      "id": 11269,
+      "name": "FNMSUB_S",
+      "rows": 1
+    },
+    {
+      "id": 11277,
+      "name": "FSD",
+      "rows": 1
+    },
+    {
+      "id": 11278,
+      "name": "FSGNJN_D",
+      "rows": 1
+    },
+    {
+      "id": 11283,
+      "name": "FSGNJN_S",
+      "rows": 1
+    },
+    {
+      "id": 11285,
+      "name": "FSGNJX_D",
+      "rows": 1
+    },
+    {
+      "id": 11290,
+      "name": "FSGNJX_S",
+      "rows": 1
+    },
+    {
+      "id": 11292,
+      "name": "FSGNJ_D",
+      "rows": 1
+    },
+    {
+      "id": 11297,
+      "name": "FSGNJ_S",
+      "rows": 1
+    },
+    {
+      "id": 11300,
+      "name": "FSQRT_D",
+      "rows": 1
+    },
+    {
+      "id": 11305,
+      "name": "FSQRT_S",
+      "rows": 1
+    },
+    {
+      "id": 11307,
+      "name": "FSUB_D",
+      "rows": 1
+    },
+    {
+      "id": 11312,
+      "name": "FSUB_S",
+      "rows": 1
+    },
+    {
+      "id": 11314,
+      "name": "FSW",
+      "rows": 1
+    },
+    {
+      "id": 11349,
+      "name": "JAL",
+      "rows": 1
+    },
+    {
+      "id": 11350,
+      "name": "JALR",
+      "rows": 1
+    },
+    {
+      "id": 11351,
+      "name": "LB",
+      "rows": 1
+    },
+    {
+      "id": 11352,
+      "name": "LBU",
+      "rows": 1
+    },
+    {
+      "id": 11353,
+      "name": "LD",
+      "rows": 1
+    },
+    {
+      "id": 11354,
+      "name": "LH",
+      "rows": 1
+    },
+    {
+      "id": 11355,
+      "name": "LHU",
+      "rows": 1
+    },
+    {
+      "id": 11356,
+      "name": "LR_D",
+      "rows": 1
+    },
+    {
+      "id": 11357,
+      "name": "LR_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 11358,
+      "name": "LR_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 11359,
+      "name": "LR_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 11360,
+      "name": "LR_W",
+      "rows": 1
+    },
+    {
+      "id": 11361,
+      "name": "LR_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 11362,
+      "name": "LR_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 11363,
+      "name": "LR_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 11364,
+      "name": "LUI",
+      "rows": 1
+    },
+    {
+      "id": 11365,
+      "name": "LW",
+      "rows": 1
+    },
+    {
+      "id": 11366,
+      "name": "LWU",
+      "rows": 1
+    },
+    {
+      "id": 11367,
+      "name": "MAX",
+      "rows": 1
+    },
+    {
+      "id": 11368,
+      "name": "MAXU",
+      "rows": 1
+    },
+    {
+      "id": 11369,
+      "name": "MIN",
+      "rows": 1
+    },
+    {
+      "id": 11370,
+      "name": "MINU",
+      "rows": 1
+    },
+    {
+      "id": 11372,
+      "name": "MUL",
+      "rows": 1
+    },
+    {
+      "id": 11373,
+      "name": "MULH",
+      "rows": 1
+    },
+    {
+      "id": 11374,
+      "name": "MULHSU",
+      "rows": 1
+    },
+    {
+      "id": 11375,
+      "name": "MULHU",
+      "rows": 1
+    },
+    {
+      "id": 11376,
+      "name": "MULW",
+      "rows": 1
+    },
+    {
+      "id": 11377,
+      "name": "OR",
+      "rows": 1
+    },
+    {
+      "id": 11378,
+      "name": "ORC_B",
+      "rows": 1
+    },
+    {
+      "id": 11379,
+      "name": "ORI",
+      "rows": 1
+    },
+    {
+      "id": 11380,
+      "name": "ORN",
+      "rows": 1
+    },
+    {
+      "id": 11387,
+      "name": "REM",
+      "rows": 1
+    },
+    {
+      "id": 11388,
+      "name": "REMU",
+      "rows": 1
+    },
+    {
+      "id": 11389,
+      "name": "REMUW",
+      "rows": 1
+    },
+    {
+      "id": 11390,
+      "name": "REMW",
+      "rows": 1
+    },
+    {
+      "id": 11391,
+      "name": "REV8_RV32",
+      "rows": 1
+    },
+    {
+      "id": 11392,
+      "name": "REV8_RV64",
+      "rows": 1
+    },
+    {
+      "id": 11393,
+      "name": "ROL",
+      "rows": 1
+    },
+    {
+      "id": 11394,
+      "name": "ROLW",
+      "rows": 1
+    },
+    {
+      "id": 11395,
+      "name": "ROR",
+      "rows": 1
+    },
+    {
+      "id": 11396,
+      "name": "RORI",
+      "rows": 1
+    },
+    {
+      "id": 11397,
+      "name": "RORIW",
+      "rows": 1
+    },
+    {
+      "id": 11398,
+      "name": "RORW",
+      "rows": 1
+    },
+    {
+      "id": 11399,
+      "name": "SB",
+      "rows": 1
+    },
+    {
+      "id": 11400,
+      "name": "SC_D",
+      "rows": 1
+    },
+    {
+      "id": 11401,
+      "name": "SC_D_AQ",
+      "rows": 1
+    },
+    {
+      "id": 11402,
+      "name": "SC_D_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 11403,
+      "name": "SC_D_RL",
+      "rows": 1
+    },
+    {
+      "id": 11404,
+      "name": "SC_W",
+      "rows": 1
+    },
+    {
+      "id": 11405,
+      "name": "SC_W_AQ",
+      "rows": 1
+    },
+    {
+      "id": 11406,
+      "name": "SC_W_AQ_RL",
+      "rows": 1
+    },
+    {
+      "id": 11407,
+      "name": "SC_W_RL",
+      "rows": 1
+    },
+    {
+      "id": 11408,
+      "name": "SD",
+      "rows": 1
+    },
+    {
+      "id": 11409,
+      "name": "SEXT_B",
+      "rows": 1
+    },
+    {
+      "id": 11410,
+      "name": "SEXT_H",
+      "rows": 1
+    },
+    {
+      "id": 11412,
+      "name": "SFENCE_VMA",
+      "rows": 1
+    },
+    {
+      "id": 11417,
+      "name": "SH",
+      "rows": 1
+    },
+    {
+      "id": 11418,
+      "name": "SH1ADD",
+      "rows": 1
+    },
+    {
+      "id": 11419,
+      "name": "SH1ADD_UW",
+      "rows": 1
+    },
+    {
+      "id": 11420,
+      "name": "SH2ADD",
+      "rows": 1
+    },
+    {
+      "id": 11421,
+      "name": "SH2ADD_UW",
+      "rows": 1
+    },
+    {
+      "id": 11422,
+      "name": "SH3ADD",
+      "rows": 1
+    },
+    {
+      "id": 11423,
+      "name": "SH3ADD_UW",
+      "rows": 1
+    },
+    {
+      "id": 11439,
+      "name": "SLL",
+      "rows": 1
+    },
+    {
+      "id": 11440,
+      "name": "SLLI",
+      "rows": 1
+    },
+    {
+      "id": 11441,
+      "name": "SLLIW",
+      "rows": 1
+    },
+    {
+      "id": 11442,
+      "name": "SLLI_UW",
+      "rows": 1
+    },
+    {
+      "id": 11443,
+      "name": "SLLW",
+      "rows": 1
+    },
+    {
+      "id": 11444,
+      "name": "SLT",
+      "rows": 1
+    },
+    {
+      "id": 11445,
+      "name": "SLTI",
+      "rows": 1
+    },
+    {
+      "id": 11446,
+      "name": "SLTIU",
+      "rows": 1
+    },
+    {
+      "id": 11447,
+      "name": "SLTU",
+      "rows": 1
+    },
+    {
+      "id": 11452,
+      "name": "SRA",
+      "rows": 1
+    },
+    {
+      "id": 11453,
+      "name": "SRAI",
+      "rows": 1
+    },
+    {
+      "id": 11454,
+      "name": "SRAIW",
+      "rows": 1
+    },
+    {
+      "id": 11455,
+      "name": "SRAW",
+      "rows": 1
+    },
+    {
+      "id": 11457,
+      "name": "SRL",
+      "rows": 1
+    },
+    {
+      "id": 11458,
+      "name": "SRLI",
+      "rows": 1
+    },
+    {
+      "id": 11459,
+      "name": "SRLIW",
+      "rows": 1
+    },
+    {
+      "id": 11460,
+      "name": "SRLW",
+      "rows": 1
+    },
+    {
+      "id": 11461,
+      "name": "SUB",
+      "rows": 1
+    },
+    {
+      "id": 11462,
+      "name": "SUBW",
+      "rows": 1
+    },
+    {
+      "id": 11463,
+      "name": "SW",
+      "rows": 1
+    },
+    {
+      "id": 11573,
+      "name": "UNIMP",
+      "rows": 1
+    },
+    {
+      "id": 12280,
+      "name": "XNOR",
+      "rows": 1
+    },
+    {
+      "id": 12281,
+      "name": "XOR",
+      "rows": 1
+    },
+    {
+      "id": 12282,
+      "name": "XORI",
+      "rows": 1
+    },
+    {
+      "id": 12285,
+      "name": "ZEXT_H_RV32",
+      "rows": 1
+    },
+    {
+      "id": 12286,
+      "name": "ZEXT_H_RV64",
+      "rows": 1
+    }
+  ]
+}

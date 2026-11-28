@@ -1,0 +1,9 @@
+diff --git a/llvm/utils/TableGen/CMakeLists.txt b/llvm/utils/TableGen/CMakeLists.txt
+--- a/llvm/utils/TableGen/CMakeLists.txt
++++ b/llvm/utils/TableGen/CMakeLists.txt
+@@ -88,4 +88,5 @@ add_tablegen(llvm-tblgen LLVM
+   X86ModRMFilters.cpp
+   X86RecognizableInstr.cpp
++  XdaEmitter.cpp
+   WebAssemblyDisassemblerEmitter.cpp
+   $<TARGET_OBJECTS:obj.LLVMTableGenCommon>

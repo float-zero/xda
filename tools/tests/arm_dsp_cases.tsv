@@ -1,0 +1,60 @@
+4161	t2QADD	qadd r0, r2, r1
+4162	t2QADD16	qadd16 r0, r1, r2
+4163	t2QADD8	qadd8 r0, r1, r2
+4164	t2QASX	qasx r0, r1, r2
+4165	t2QDADD	qdadd r0, r2, r1
+4166	t2QDSUB	qdsub r0, r2, r1
+4167	t2QSAX	qsax r0, r1, r2
+4168	t2QSUB	qsub r0, r2, r1
+4169	t2QSUB16	qsub16 r0, r1, r2
+4170	t2QSUB8	qsub8 r0, r1, r2
+4185	t2SADD16	sadd16 r0, r1, r2
+4186	t2SADD8	sadd8 r0, r1, r2
+4187	t2SASX	sasx r0, r1, r2
+4194	t2SEL	sel r0, r1, r2
+4197	t2SHADD16	shadd16 r0, r1, r2
+4198	t2SHADD8	shadd8 r0, r1, r2
+4199	t2SHASX	shasx r0, r1, r2
+4200	t2SHSAX	shsax r0, r1, r2
+4201	t2SHSUB16	shsub16 r0, r1, r2
+4202	t2SHSUB8	shsub8 r0, r1, r2
+4206	t2SMLAD	smlad r0, r1, r2, r3
+4207	t2SMLADX	smladx r0, r1, r2, r3
+4219	t2SMLSD	smlsd r0, r1, r2, r3
+4220	t2SMLSDX	smlsdx r0, r1, r2, r3
+4227	t2SMMUL	smmul r0, r1, r2
+4228	t2SMMULR	smmulr r0, r1, r2
+4229	t2SMUAD	smuad r0, r1, r2
+4230	t2SMUADX	smuadx r0, r1, r2
+4231	t2SMULBB	smulbb r0, r1, r2
+4232	t2SMULBT	smulbt r0, r1, r2
+4234	t2SMULTB	smultb r0, r1, r2
+4235	t2SMULTT	smultt r0, r1, r2
+4236	t2SMULWB	smulwb r0, r1, r2
+4237	t2SMULWT	smulwt r0, r1, r2
+4238	t2SMUSD	smusd r0, r1, r2
+4239	t2SMUSDX	smusdx r0, r1, r2
+4246	t2SSAX	ssax r0, r1, r2
+4247	t2SSUB16	ssub16 r0, r1, r2
+4248	t2SSUB8	ssub8 r0, r1, r2
+4327	t2UADD16	uadd16 r0, r1, r2
+4328	t2UADD8	uadd8 r0, r1, r2
+4329	t2UASX	uasx r0, r1, r2
+4333	t2UHADD16	uhadd16 r0, r1, r2
+4334	t2UHADD8	uhadd8 r0, r1, r2
+4335	t2UHASX	uhasx r0, r1, r2
+4336	t2UHSAX	uhsax r0, r1, r2
+4337	t2UHSUB16	uhsub16 r0, r1, r2
+4338	t2UHSUB8	uhsub8 r0, r1, r2
+4342	t2UQADD16	uqadd16 r0, r1, r2
+4343	t2UQADD8	uqadd8 r0, r1, r2
+4344	t2UQASX	uqasx r0, r1, r2
+4345	t2UQSAX	uqsax r0, r1, r2
+4346	t2UQSUB16	uqsub16 r0, r1, r2
+4347	t2UQSUB8	uqsub8 r0, r1, r2
+4348	t2USAD8	usad8 r0, r1, r2
+4349	t2USADA8	usada8 r0, r1, r2, r3
+4351	t2USAT16	usat16 r0, #7, r1
+4352	t2USAX	usax r0, r1, r2
+4353	t2USUB16	usub16 r0, r1, r2
+4354	t2USUB8	usub8 r0, r1, r2

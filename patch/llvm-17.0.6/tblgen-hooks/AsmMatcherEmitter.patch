@@ -1,0 +1,127 @@
+--- a/AsmMatcherEmitter.cpp
++++ b/AsmMatcherEmitter.cpp
+@@ -100,6 +100,7 @@
+ #include "CodeGenRegisters.h"
+ #include "CodeGenTarget.h"
+ #include "SubtargetFeatureInfo.h"
++#include "XdaTableGenHooks.h"
+ #include "Types.h"
+ #include "llvm/ADT/CachedHashString.h"
+ #include "llvm/ADT/PointerUnion.h"
+@@ -148,6 +149,7 @@
+   AsmMatcherEmitter(RecordKeeper &R) : Records(R) {}
+ 
+   void run(raw_ostream &o);
++  xda::MatcherModel *XdaModel = nullptr;
+ };
+ 
+ /// ClassInfo - Helper class for storing the information about a particular
+@@ -3265,6 +3267,94 @@
+   bool ReportMultipleNearMisses =
+       AsmParser->getValueAsBit("ReportMultipleNearMisses");
+ 
++  if (XdaModel) {
++    XdaModel->HasMnemonicFirst = HasMnemonicFirst;
++    DenseMap<const ClassInfo *, unsigned> ClassIDs;
++    for (const auto &Class : Info.Classes)
++      ClassIDs[&Class] = ClassIDs.size();
++    auto ClassID = [&](const ClassInfo *C) {
++      const auto It = ClassIDs.find(C);
++      if (It == ClassIDs.end()) PrintFatalError("xda: unbound matcher class");
++      return It->second;
++    };
++    for (const auto &Class : Info.Classes) {
++      auto Kind = Class.isRegisterClass() ? xda::MatcherClassKind::Register :
++                  Class.isUserClass() ? xda::MatcherClassKind::Target :
++                                        xda::MatcherClassKind::Token;
++      xda::MatcherClass Copy{Kind, Class.Name, Class.ClassName, Class.ValueName,
++                            Class.ParserMethod, Class.PredicateMethod,
++                            Class.RenderMethod, Class.DefaultMethod,
++                            Class.DiagnosticType, Class.DiagnosticString,
++                            Class.IsOptional, {}, {}};
++      for (const auto *Super : Class.SuperClasses)
++        Copy.SuperClasses.push_back(ClassID(Super));
++      for (auto *Reg : Class.Registers)
++        Copy.Registers.push_back(Target.getRegBank().getReg(Reg)->EnumValue);
++      XdaModel->Classes.push_back(std::move(Copy));
++    }
++    DenseMap<const MatchableInfo *, unsigned> RowIDs;
++    for (const auto &MI : Info.Matchables) {
++      RowIDs[MI.get()] = XdaModel->Rows.size();
++      xda::MatcherRow Row{MI->TheDef, MI->getResultInst()->TheDef,
++                         MI->Mnemonic.str(), MI->AsmString, {},
++                         static_cast<unsigned>(MI->AsmVariantID), {}, {}, {}};
++      if (MI->UseInstAsmMatchConverter)
++        Row.CustomConversion = Row.Result->getValueAsString("AsmMatchConverter").str();
++      for (const auto &Op : MI->AsmOperands)
++        Row.Classes.push_back(ClassID(Op.Class));
++      for (const auto *Feature : MI->RequiredFeatures)
++        Row.Features.push_back(Feature->TheDef);
++      unsigned Produced = 0;
++      for (const auto &Op : MI->ResOperands) {
++        xda::MatcherConversion Copy{};
++        Copy.Count = Op.MINumOperands;
++        switch (Op.Kind) {
++        case MatchableInfo::ResOperand::RenderAsmOperand:
++          Copy.Kind = xda::MatcherConversionKind::Render;
++          Copy.AsmIndex = Op.AsmOperandNum;
++          break;
++        case MatchableInfo::ResOperand::TiedOperand:
++          Copy.Kind = xda::MatcherConversionKind::Tied;
++          // Compare-only aliases render their result in the following
++          // operation. The uint8_t LLVM conversion-table sentinel is later.
++          if (Op.TiedOperands.ResOpnd != unsigned(-1))
++            Copy.Tie.CopySource = Op.TiedOperands.ResOpnd;
++          Copy.Tie.FirstToken = Op.TiedOperands.SrcOpnd1Idx;
++          Copy.Tie.SecondToken = Op.TiedOperands.SrcOpnd2Idx;
++          if (Copy.Count != 1 ||
++              (Copy.Tie.CopySource && *Copy.Tie.CopySource >= Produced) ||
++              (Copy.Tie.checksEquality() &&
++               (Copy.Tie.FirstToken >= Row.Classes.size() ||
++                Copy.Tie.SecondToken >= Row.Classes.size())))
++            PrintFatalError(Row.Source->getLoc(), "xda: invalid tied matcher operand");
++          break;
++        case MatchableInfo::ResOperand::ImmOperand:
++          Copy.Kind = xda::MatcherConversionKind::Immediate;
++          Copy.Immediate = Op.ImmVal;
++          break;
++        case MatchableInfo::ResOperand::RegOperand:
++          Copy.Kind = xda::MatcherConversionKind::Register;
++          if (Op.Register)
++            Copy.Register = Target.getRegBank().getReg(Op.Register)->EnumValue;
++          break;
++        }
++        if (Copy.Kind != xda::MatcherConversionKind::Tied || Copy.Tie.CopySource)
++          Produced += Copy.Count;
++        Row.Conversion.push_back(Copy);
++      }
++      XdaModel->Rows.push_back(std::move(Row));
++    }
++    for (const auto &Rule : Info.OperandMatchInfo) {
++      const auto Row = RowIDs.find(Rule.MI);
++      if (Row == RowIDs.end()) PrintFatalError("xda: unbound custom parser matchable");
++      XdaModel->ParserRules.push_back(
++          {Row->second, ClassID(Rule.CI), Rule.OperandMask});
++    }
++    for (const auto *Alias : Records.getAllDerivedDefinitions("MnemonicAlias"))
++      XdaModel->MnemonicAliases.push_back(Alias);
++    return;
++  }
++
+   // Write the output.
+ 
+   // Information for the class declaration.
+@@ -4003,5 +4093,13 @@
+   OS << "#endif // GET_MNEMONIC_CHECKER\n\n";
+ }
+ 
++llvm::xda::MatcherModel llvm::xda::collectMatcherModel(RecordKeeper &Records) {
++  MatcherModel Model;
++  AsmMatcherEmitter Emitter(Records);
++  Emitter.XdaModel = &Model;
++  Emitter.run(nulls());
++  return Model;
++}
++
+ static TableGen::Emitter::OptClass<AsmMatcherEmitter>
+     X("gen-asm-matcher", "Generate assembly instruction matcher");

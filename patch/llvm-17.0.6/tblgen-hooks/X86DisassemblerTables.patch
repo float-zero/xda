@@ -1,0 +1,264 @@
+--- a/X86DisassemblerTables.h
++++ b/X86DisassemblerTables.h
+@@ -17,6 +17,7 @@
+ #define LLVM_UTILS_TABLEGEN_X86DISASSEMBLERTABLES_H
+ 
+ #include "X86DisassemblerShared.h"
++#include "llvm/ADT/STLFunctionalExtras.h"
+ #include "llvm/Support/X86DisassemblerDecoderCommon.h"
+ #include <map>
+ #include <memory>
+@@ -227,6 +228,17 @@
+                       InstrUID uid,
+                       uint8_t opcode);
+ public:
++  /// Read the LLVM decoder's finalized opcode decisions and operand specifiers.
++  void visitDecisions(llvm::function_ref<void(OpcodeType, InstructionContext,
++                                             uint8_t, ModRMDecisionType,
++                                             const ModRMDecision &)> Visit) const;
++  void visitContexts(llvm::function_ref<void(unsigned, InstructionContext)> Visit) const;
++  const InstructionSpecifier *lookupSpecifier(InstrUID UID) const {
++    if (UID >= InstructionSpecifiers.size() || InstructionSpecifiers[UID].name.empty())
++      return nullptr;
++    return &InstructionSpecifiers[UID];
++  }
++
+   /// Constructor - Allocates space for the class decisions and clears them.
+   DisassemblerTables();
+ 
+--- a/X86DisassemblerTables.cpp
++++ b/X86DisassemblerTables.cpp
+@@ -593,7 +593,7 @@
+ ///
+ /// @param decision - The decision to be compacted.
+ /// @return         - The compactest available representation for the decision.
+-static ModRMDecisionType getDecisionType(ModRMDecision &decision) {
++static ModRMDecisionType getDecisionType(const ModRMDecision &decision) {
+   bool satisfiesOneEntry = true;
+   bool satisfiesSplitRM = true;
+   bool satisfiesSplitReg = true;
+@@ -659,6 +659,22 @@
+ }
+ 
+ DisassemblerTables::~DisassemblerTables() {
++}
++
++void DisassemblerTables::visitDecisions(
++    llvm::function_ref<void(OpcodeType, InstructionContext, uint8_t,
++                            ModRMDecisionType, const ModRMDecision &)> Visit) const {
++  for (unsigned Map = 0; Map < std::size(Tables); ++Map) {
++    for (unsigned Context = 0; Context < IC_max; ++Context) {
++      const auto &Decisions = Tables[Map]->opcodeDecisions[Context].modRMDecisions;
++      for (unsigned Opcode = 0; Opcode < std::size(Decisions); ++Opcode) {
++        const auto &Decision = Decisions[Opcode];
++        const auto Type = getDecisionType(Decision);
++        if (Type != MODRM_ONEENTRY || Decision.instructionIDs[0])
++          Visit(OpcodeType(Map), InstructionContext(Context), Opcode, Type, Decision);
++      }
++    }
++  }
+ }
+ 
+ void DisassemblerTables::emitModRMDecision(raw_ostream &o1, raw_ostream &o2,
+@@ -869,6 +885,108 @@
+   o.indent(i * 2) << "};" << "\n";
+ }
+ 
++static void emitContextName(raw_ostream &o, unsigned index) {
++  if ((index & ATTR_EVEX) || (index & ATTR_VEX) || (index & ATTR_VEXL)) {
++    if (index & ATTR_EVEX)
++      o << "IC_EVEX";
++    else
++      o << "IC_VEX";
++
++    if ((index & ATTR_EVEX) && (index & ATTR_EVEXL2))
++      o << "_L2";
++    else if (index & ATTR_VEXL)
++      o << "_L";
++
++    if (index & ATTR_REXW)
++      o << "_W";
++
++    if (index & ATTR_OPSIZE)
++      o << "_OPSIZE";
++    else if (index & ATTR_XD)
++      o << "_XD";
++    else if (index & ATTR_XS)
++      o << "_XS";
++
++    if ((index & ATTR_EVEX)) {
++      if (index & ATTR_EVEXKZ)
++        o << "_KZ";
++      else if (index & ATTR_EVEXK)
++        o << "_K";
++
++      if (index & ATTR_EVEXB)
++        o << "_B";
++    }
++  }
++  else if ((index & ATTR_64BIT) && (index & ATTR_REXW) && (index & ATTR_XS))
++    o << "IC_64BIT_REXW_XS";
++  else if ((index & ATTR_64BIT) && (index & ATTR_REXW) && (index & ATTR_XD))
++    o << "IC_64BIT_REXW_XD";
++  else if ((index & ATTR_64BIT) && (index & ATTR_REXW) &&
++           (index & ATTR_OPSIZE))
++    o << "IC_64BIT_REXW_OPSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_REXW) &&
++           (index & ATTR_ADSIZE))
++    o << "IC_64BIT_REXW_ADSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_XD) && (index & ATTR_OPSIZE))
++    o << "IC_64BIT_XD_OPSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_XD) && (index & ATTR_ADSIZE))
++    o << "IC_64BIT_XD_ADSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_XS) && (index & ATTR_OPSIZE))
++    o << "IC_64BIT_XS_OPSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_XS) && (index & ATTR_ADSIZE))
++    o << "IC_64BIT_XS_ADSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_XS))
++    o << "IC_64BIT_XS";
++  else if ((index & ATTR_64BIT) && (index & ATTR_XD))
++    o << "IC_64BIT_XD";
++  else if ((index & ATTR_64BIT) && (index & ATTR_OPSIZE) &&
++           (index & ATTR_ADSIZE))
++    o << "IC_64BIT_OPSIZE_ADSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_OPSIZE))
++    o << "IC_64BIT_OPSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_ADSIZE))
++    o << "IC_64BIT_ADSIZE";
++  else if ((index & ATTR_64BIT) && (index & ATTR_REXW))
++    o << "IC_64BIT_REXW";
++  else if ((index & ATTR_64BIT))
++    o << "IC_64BIT";
++  else if ((index & ATTR_XS) && (index & ATTR_OPSIZE))
++    o << "IC_XS_OPSIZE";
++  else if ((index & ATTR_XD) && (index & ATTR_OPSIZE))
++    o << "IC_XD_OPSIZE";
++  else if ((index & ATTR_XS) && (index & ATTR_ADSIZE))
++    o << "IC_XS_ADSIZE";
++  else if ((index & ATTR_XD) && (index & ATTR_ADSIZE))
++    o << "IC_XD_ADSIZE";
++  else if (index & ATTR_XS)
++    o << "IC_XS";
++  else if (index & ATTR_XD)
++    o << "IC_XD";
++  else if ((index & ATTR_OPSIZE) && (index & ATTR_ADSIZE))
++    o << "IC_OPSIZE_ADSIZE";
++  else if (index & ATTR_OPSIZE)
++    o << "IC_OPSIZE";
++  else if (index & ATTR_ADSIZE)
++    o << "IC_ADSIZE";
++  else
++    o << "IC";
++}
++
++void DisassemblerTables::visitContexts(
++    llvm::function_ref<void(unsigned, InstructionContext)> Visit) const {
++  std::map<std::string, InstructionContext> Identities;
++  for (unsigned ID = 0; ID < IC_max; ++ID) {
++    const auto Context = InstructionContext(ID);
++    Identities.emplace(stringForContext(Context), Context);
++  }
++  for (unsigned Index = 0; Index < ATTR_max; ++Index) {
++    std::string Name;
++    raw_string_ostream OS(Name);
++    emitContextName(OS, Index);
++    Visit(Index, Identities.at(Name));
++  }
++}
++
+ void DisassemblerTables::emitContextTable(raw_ostream &o, unsigned &i) const {
+   o.indent(i * 2) << "static const uint8_t " CONTEXTS_STR
+                      "[" << ATTR_max << "] = {\n";
+@@ -877,91 +995,7 @@
+   for (unsigned index = 0; index < ATTR_max; ++index) {
+     o.indent(i * 2);
+ 
+-    if ((index & ATTR_EVEX) || (index & ATTR_VEX) || (index & ATTR_VEXL)) {
+-      if (index & ATTR_EVEX)
+-        o << "IC_EVEX";
+-      else
+-        o << "IC_VEX";
+-
+-      if ((index & ATTR_EVEX) && (index & ATTR_EVEXL2))
+-        o << "_L2";
+-      else if (index & ATTR_VEXL)
+-        o << "_L";
+-
+-      if (index & ATTR_REXW)
+-        o << "_W";
+-
+-      if (index & ATTR_OPSIZE)
+-        o << "_OPSIZE";
+-      else if (index & ATTR_XD)
+-        o << "_XD";
+-      else if (index & ATTR_XS)
+-        o << "_XS";
+-
+-      if ((index & ATTR_EVEX)) {
+-        if (index & ATTR_EVEXKZ)
+-          o << "_KZ";
+-        else if (index & ATTR_EVEXK)
+-          o << "_K";
+-
+-        if (index & ATTR_EVEXB)
+-          o << "_B";
+-      }
+-    }
+-    else if ((index & ATTR_64BIT) && (index & ATTR_REXW) && (index & ATTR_XS))
+-      o << "IC_64BIT_REXW_XS";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_REXW) && (index & ATTR_XD))
+-      o << "IC_64BIT_REXW_XD";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_REXW) &&
+-             (index & ATTR_OPSIZE))
+-      o << "IC_64BIT_REXW_OPSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_REXW) &&
+-             (index & ATTR_ADSIZE))
+-      o << "IC_64BIT_REXW_ADSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_XD) && (index & ATTR_OPSIZE))
+-      o << "IC_64BIT_XD_OPSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_XD) && (index & ATTR_ADSIZE))
+-      o << "IC_64BIT_XD_ADSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_XS) && (index & ATTR_OPSIZE))
+-      o << "IC_64BIT_XS_OPSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_XS) && (index & ATTR_ADSIZE))
+-      o << "IC_64BIT_XS_ADSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_XS))
+-      o << "IC_64BIT_XS";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_XD))
+-      o << "IC_64BIT_XD";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_OPSIZE) &&
+-             (index & ATTR_ADSIZE))
+-      o << "IC_64BIT_OPSIZE_ADSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_OPSIZE))
+-      o << "IC_64BIT_OPSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_ADSIZE))
+-      o << "IC_64BIT_ADSIZE";
+-    else if ((index & ATTR_64BIT) && (index & ATTR_REXW))
+-      o << "IC_64BIT_REXW";
+-    else if ((index & ATTR_64BIT))
+-      o << "IC_64BIT";
+-    else if ((index & ATTR_XS) && (index & ATTR_OPSIZE))
+-      o << "IC_XS_OPSIZE";
+-    else if ((index & ATTR_XD) && (index & ATTR_OPSIZE))
+-      o << "IC_XD_OPSIZE";
+-    else if ((index & ATTR_XS) && (index & ATTR_ADSIZE))
+-      o << "IC_XS_ADSIZE";
+-    else if ((index & ATTR_XD) && (index & ATTR_ADSIZE))
+-      o << "IC_XD_ADSIZE";
+-    else if (index & ATTR_XS)
+-      o << "IC_XS";
+-    else if (index & ATTR_XD)
+-      o << "IC_XD";
+-    else if ((index & ATTR_OPSIZE) && (index & ATTR_ADSIZE))
+-      o << "IC_OPSIZE_ADSIZE";
+-    else if (index & ATTR_OPSIZE)
+-      o << "IC_OPSIZE";
+-    else if (index & ATTR_ADSIZE)
+-      o << "IC_ADSIZE";
+-    else
+-      o << "IC";
+-
++    emitContextName(o, index);
+     o << ", // " << index << "\n";
+   }
+ 

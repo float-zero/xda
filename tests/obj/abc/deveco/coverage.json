@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "language": "ArkTS",
+  "languageVersion": "ArkTS_1_1",
+  "checker": {
+    "implementation": "DevEco SDK ets-loader/node_modules/typescript",
+    "profile": "strict",
+    "linter": "ArkTSLinter_1_1",
+    "declarations": "ets-loader/declarations/common.d.ts",
+    "sdkApiVersion": "26.0.0",
+    "etsPackageVersion": "26.0.0.105",
+    "typescriptVersion": "4.9.5-r4"
+  },
+  "cases": [
+    {
+      "id": "control-flow",
+      "entry": "cases/control_flow.ets",
+      "sources": [
+        "cases/control_flow.ets"
+      ],
+      "features": [
+        "switch",
+        "case grouping",
+        "conditional expression",
+        "for",
+        "while",
+        "do-while",
+        "continue",
+        "break"
+      ]
+    },
+    {
+      "id": "expressions",
+      "entry": "cases/expressions.ets",
+      "sources": [
+        "cases/expressions.ets"
+      ],
+      "features": [
+        "numeric literals",
+        "bitwise operations",
+        "short-circuit boolean operators",
+        "optional chaining",
+        "nullish coalescing",
+        "template literals",
+        "negative zero, NaN, infinity and floating-point extremes",
+        "string escapes"
+      ]
+    },
+    {
+      "id": "functions",
+      "entry": "cases/functions.ets",
+      "sources": [
+        "cases/functions.ets"
+      ],
+      "features": [
+        "arrow functions",
+        "mutable closure capture",
+        "function types",
+        "default parameters",
+        "rest parameters",
+        "higher-order calls",
+        "for-of"
+      ]
+    },
+    {
+      "id": "objects",
+      "entry": "cases/objects.ets",
+      "sources": [
+        "cases/objects.ets"
+      ],
+      "features": [
+        "interfaces",
+        "abstract classes",
+        "inheritance",
+        "super",
+        "private and protected fields",
+        "static readonly fields",
+        "getters and setters",
+        "instanceof narrowing",
+        "interface dispatch"
+      ]
+    },
+    {
+      "id": "generics",
+      "entry": "cases/generics.ets",
+      "sources": [
+        "cases/generics.ets"
+      ],
+      "features": [
+        "generic classes",
+        "generic functions",
+        "constrained type parameters",
+        "explicit type arguments",
+        "generic type argument inference",
+        "default type parameters"
+      ]
+    },
+    {
+      "id": "collections",
+      "entry": "cases/collections.ets",
+      "sources": [
+        "cases/collections.ets"
+      ],
+      "features": [
+        "arrays",
+        "array spread",
+        "array filter/map/reduce",
+        "typed arrays",
+        "Map",
+        "Set"
+      ]
+    },
+    {
+      "id": "types",
+      "entry": "cases/types.ets",
+      "sources": [
+        "cases/types.ets"
+      ],
+      "features": [
+        "numeric enums",
+        "string enums",
+        "type aliases",
+        "union types",
+        "typeof narrowing",
+        "typed object literals",
+        "optional properties",
+        "multi-branch union narrowing"
+      ]
+    },
+    {
+      "id": "exceptions",
+      "entry": "cases/exceptions.ets",
+      "sources": [
+        "cases/exceptions.ets"
+      ],
+      "features": [
+        "throw",
+        "try/catch/finally",
+        "exception narrowing",
+        "rethrow",
+        "return and throw through nested finally"
+      ]
+    },
+    {
+      "id": "async-calls",
+      "entry": "cases/async_calls.ets",
+      "sources": [
+        "cases/async_calls.ets"
+      ],
+      "features": [
+        "Promise",
+        "async functions",
+        "await",
+        "exception handling with await"
+      ]
+    },
+    {
+      "id": "modules",
+      "entry": "cases/modules/entry.ets",
+      "sources": [
+        "cases/modules/entry.ets",
+        "cases/modules/constants.ets",
+        "cases/modules/facade.ets",
+        "cases/modules/setup.ets",
+        "cases/modules/cycle_left.ets",
+        "cases/modules/cycle_right.ets"
+      ],
+      "features": [
+        "named exports",
+        "default exports and imports",
+        "aliased imports",
+        "namespace imports",
+        "re-exports",
+        "type-only import",
+        "bare side-effect import",
+        "module top-level initialization",
+        "imported mutable binding",
+        "dynamic import",
+        "export-star",
+        "cyclic module imports"
+      ]
+    },
+    {
+      "id": "namespaces",
+      "entry": "cases/namespaces.ets",
+      "sources": [
+        "cases/namespaces.ets"
+      ],
+      "features": [
+        "namespace declaration",
+        "namespace exports",
+        "qualified member access",
+        "namespace declaration merging"
+      ]
+    },
+    {
+      "id": "overloads",
+      "entry": "cases/overloads.ets",
+      "sources": [
+        "cases/overloads.ets"
+      ],
+      "features": [
+        "function overloads",
+        "method overloads",
+        "optional parameters",
+        "overload dispatch calls",
+        "constructor overloads"
+      ]
+    },
+    {
+      "id": "initialization",
+      "entry": "cases/initialization.ets",
+      "sources": [
+        "cases/initialization.ets"
+      ],
+      "features": [
+        "static initialization blocks",
+        "instance field initialization",
+        "null and undefined",
+        "nullish type narrowing",
+        "recursion"
+      ]
+    },
+    {
+      "id": "readonly-values",
+      "entry": "cases/readonly_values.ets",
+      "sources": [
+        "cases/readonly_values.ets"
+      ],
+      "features": [
+        "ReadonlyArray",
+        "tuple construction",
+        "readonly tuple parameters",
+        "tuple element access"
+      ]
+    },
+    {
+      "id": "operators",
+      "entry": "cases/operators.ets",
+      "sources": [
+        "cases/operators.ets"
+      ],
+      "features": [
+        "unary numeric operators",
+        "arithmetic operators",
+        "compound assignment",
+        "prefix and postfix updates",
+        "exponentiation",
+        "bigint arithmetic",
+        "regular expression literals",
+        "relational comparisons and strict equality"
+      ]
+    },
+    {
+      "id": "labeled-flow",
+      "entry": "cases/labeled_flow.ets",
+      "sources": [
+        "cases/labeled_flow.ets"
+      ],
+      "features": [
+        "labeled break",
+        "labeled continue",
+        "nested loops",
+        "nested array indexing"
+      ]
+    },
+    {
+      "id": "sendable",
+      "entry": "cases/sendable.ets",
+      "sources": [
+        "cases/sendable.ets"
+      ],
+      "features": [
+        "SDK @Sendable class decorator",
+        "sendable instance fields and methods"
+      ]
+    },
+    {
+      "id": "assertions",
+      "entry": "cases/assertions.ets",
+      "sources": [
+        "cases/assertions.ets"
+      ],
+      "features": [
+        "as type assertion",
+        "non-null assertion",
+        "inferred return type",
+        "static factory method",
+        "readonly instance field",
+        "optional call",
+        "optional element access"
+      ]
+    },
+    {
+      "id": "decorators",
+      "entry": "cases/decorators.ets",
+      "sources": [
+        "cases/decorators.ets"
+      ],
+      "features": [
+        "custom class decorator",
+        "class decorator factory",
+        "member decorator",
+        "parameter decorator"
+      ]
+    },
+    {
+      "id": "annotations",
+      "entry": "cases/annotations.ets",
+      "sources": [
+        "cases/annotations.ets"
+      ],
+      "features": [
+        "ArkTS @interface annotation declaration",
+        "class annotation application"
+      ],
+      "expectedAnnotation": {
+        "name": "FixtureLabel",
+        "member": "value",
+        "text": "arkts"
+      }
+    }
+  ],
+  "checkOnlyCases": [
+    {
+      "id": "type-contracts",
+      "source": "check_only/contracts.ets",
+      "features": [
+        "interface inheritance",
+        "readonly interface properties",
+        "generic interface constraints",
+        "erased type declarations",
+        "Partial, Required, and Record utility types",
+        "ambient function declaration"
+      ]
+    }
+  ],
+  "negativeCases": [
+    {
+      "id": "constructor-property",
+      "source": "negative/constructor_property.ets",
+      "diagnostic": 25,
+      "rule": "arkts-no-ctor-prop-decls"
+    },
+    {
+      "id": "nested-function",
+      "source": "negative/nested_function.ets",
+      "diagnostic": 92,
+      "rule": "arkts-no-nested-funcs"
+    },
+    {
+      "id": "arbitrary-throw",
+      "source": "negative/arbitrary_throw.ets",
+      "diagnostic": 87,
+      "rule": "arkts-limited-throw"
+    },
+    {
+      "id": "destructuring-declaration",
+      "source": "negative/destructuring_declaration.ets",
+      "diagnostic": 74,
+      "rule": "arkts-no-destruct-decls"
+    },
+    {
+      "id": "class-expression",
+      "source": "negative/class_expression.ets",
+      "diagnostic": 50,
+      "rule": "arkts-no-class-literals"
+    },
+    {
+      "id": "destructuring-assignment",
+      "source": "negative/destructuring_assignment.ets",
+      "diagnostic": 69,
+      "rule": "arkts-no-destruct-assignment"
+    },
+    {
+      "id": "destructuring-parameter",
+      "source": "negative/destructuring_parameter.ets",
+      "diagnostic": 91,
+      "rule": "arkts-no-destruct-params"
+    },
+    {
+      "id": "generator",
+      "source": "negative/generator.ets",
+      "diagnostic": 94,
+      "rule": "arkts-no-generators"
+    },
+    {
+      "id": "multiple-static-blocks",
+      "source": "negative/multiple_static_blocks.ets",
+      "diagnostic": 16,
+      "rule": "arkts-no-multiple-static-blocks"
+    },
+    {
+      "id": "namespace-as-value",
+      "source": "negative/namespace_as_value.ets",
+      "diagnostic": 114,
+      "rule": "arkts-no-ns-as-obj"
+    }
+  ]
+}

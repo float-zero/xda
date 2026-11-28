@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "sources": {
+    "capstone": {
+      "revision": "a71a4e51180180ae1bb3364f09da10bb02e33dc5",
+      "licenseFile": "LICENSES/LICENSE.TXT"
+    },
+    "keystone": {
+      "revision": "0d9567f08c0c23e8f604b2cad3d49450c93cfb40",
+      "licenseFile": "COPYING"
+    }
+  },
+  "keystone": {
+    "fixtures": [
+      {
+        "path": "suite/regress/test_all_archs.py",
+        "inputLine": 35,
+        "bytesLine": 35,
+        "bits": 32,
+        "arch": "arm"
+      },
+      {
+        "path": "suite/regress/test_all_archs.py",
+        "inputLine": 37,
+        "bytesLine": 37,
+        "bits": 16,
+        "arch": "arm"
+      },
+      {
+        "path": "suite/regress/all_archs_branch_addr.py",
+        "inputLine": 14,
+        "bytesLine": 15,
+        "bits": 32,
+        "arch": "arm",
+        "absolute": "arm-pc"
+      },
+      {
+        "path": "suite/regress/all_archs_branch_addr.py",
+        "inputLine": 16,
+        "bytesLine": 17,
+        "bits": 32,
+        "arch": "arm",
+        "absolute": "arm-pc"
+      },
+      {
+        "path": "suite/regress/all_archs_branch_addr.py",
+        "inputLine": 22,
+        "bytesLine": 23,
+        "bits": 16,
+        "arch": "arm",
+        "absolute": "thumb-pc"
+      },
+      {
+        "path": "suite/regress/all_archs_branch_addr.py",
+        "inputLine": 24,
+        "bytesLine": 25,
+        "bits": 16,
+        "arch": "arm",
+        "absolute": "thumb-pc"
+      },
+      {
+        "path": "suite/regress/all_archs_branch_addr.py",
+        "inputLine": 26,
+        "bytesLine": 27,
+        "bits": 16,
+        "arch": "arm",
+        "absolute": "thumb-pc"
+      },
+      {
+        "path": "suite/regress/all_archs_branch_addr.py",
+        "inputLine": 28,
+        "bytesLine": 29,
+        "bits": 16,
+        "arch": "arm",
+        "absolute": "thumb-pc"
+      },
+      {
+        "path": "suite/regress/arm_blx_rel_thumb.py",
+        "inputLine": 17,
+        "bytesLine": 19,
+        "bits": 16,
+        "arch": "arm",
+        "absolute": "aligned-thumb-pc"
+      },
+      {
+        "path": "suite/regress/arm_blx_rel_thumb2.py",
+        "inputLine": 17,
+        "bytesLine": 19,
+        "bits": 16,
+        "arch": "arm",
+        "absolute": "aligned-thumb-pc"
+      },
+      {
+        "path": "suite/test-all.sh",
+        "inputLine": 104,
+        "bytesLine": 105,
+        "bits": 32,
+        "arch": "riscv"
+      },
+      {
+        "path": "suite/test-all.sh",
+        "inputLine": 109,
+        "bytesLine": 110,
+        "bits": 64,
+        "arch": "riscv"
+      }
+    ],
+    "exclusions": [
+      {
+        "path": "suite/regress/test_all_archs.py",
+        "line": 36,
+        "reason": "Public ARM Context rejects big-endian input"
+      },
+      {
+        "path": "suite/regress/test_all_archs.py",
+        "line": 38,
+        "reason": "Public Thumb Context rejects big-endian input"
+      },
+      {
+        "path": "suite/regress/arm_adr_thumb.py",
+        "line": 9,
+        "reason": "Keystone applies an absolute-address ADR policy with forced wide encoding; public XDA ADR is pending"
+      },
+      {
+        "path": "suite/regress/arm_adr_thumb.py",
+        "line": 11,
+        "reason": "Keystone applies an absolute-address ADR policy with forced wide encoding; public XDA ADR is pending"
+      },
+      {
+        "path": "suite/regress/arm_ldr_imm.py",
+        "line": 18,
+        "reason": "Constant pool emission adds data beyond the single instruction"
+      },
+      {
+        "path": "suite/regress/arm_ldr_label.py",
+        "line": 18,
+        "reason": "Constant pool emission and symbolic labels require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_bl_label.py",
+        "line": 17,
+        "reason": "Multiple instructions with a named label require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_blx_label.py",
+        "line": 17,
+        "reason": "Multiple instructions with a named label require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_blx_label_thumb.py",
+        "line": 17,
+        "reason": "Multiple instructions with a named label require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_bl_location.py",
+        "line": 17,
+        "reason": "Location directives require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_bl_location.py",
+        "line": 24,
+        "reason": "Location directives require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_bl_location.py",
+        "line": 32,
+        "reason": "Location directives require stream assembly"
+      },
+      {
+        "path": "suite/regress/arm_sym_resolver.py",
+        "line": 29,
+        "reason": "A symbol resolver and stream assembly are required"
+      },
+      {
+        "path": "suite/regress/arm_sym_resolver.py",
+        "line": 36,
+        "reason": "A symbol resolver is required"
+      },
+      {
+        "path": "suite/regress/arm_sym_resolver_thumb.py",
+        "line": 29,
+        "reason": "A symbol resolver and stream assembly are required"
+      },
+      {
+        "path": "suite/regress/arm_sym_resolver_thumb.py",
+        "line": 36,
+        "reason": "A symbol resolver is required"
+      }
+    ]
+  },
+  "armAssemblyRegressions": [
+    {
+      "file": "basic-arm-instructions.s.cs",
+      "line": 492,
+      "selector": 0,
+      "bytes": "0730a0e3"
+    },
+    {
+      "file": "basic-arm-instructions.s.cs",
+      "line": 496,
+      "selector": 0,
+      "bytes": "ff4ea0e3"
+    },
+    {
+      "file": "basic-arm-instructions.s.cs",
+      "line": 498,
+      "selector": 0,
+      "bytes": "2a70a0e3"
+    },
+    {
+      "file": "basic-arm-instructions.s.cs",
+      "line": 513,
+      "selector": 0,
+      "bytes": "ff4ea003"
+    },
+    {
+      "file": "basic-arm-instructions.s.cs",
+      "line": 593,
+      "selector": 0,
+      "bytes": "0630a0e3"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 8,
+      "selector": 1,
+      "bytes": "01b0"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 9,
+      "selector": 1,
+      "bytes": "7fb0"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 11,
+      "selector": 1,
+      "bytes": "02aa"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 12,
+      "selector": 1,
+      "bytes": "ffaa"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 13,
+      "selector": 1,
+      "bytes": "82b0"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 17,
+      "selector": 1,
+      "bytes": "00a5"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 18,
+      "selector": 1,
+      "bytes": "01a2"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 19,
+      "selector": 1,
+      "bytes": "ffa3"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 54,
+      "selector": 1,
+      "bytes": "974b"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 55,
+      "selector": 1,
+      "bytes": "5c4b"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 67,
+      "selector": 1,
+      "bytes": "2c00"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 83,
+      "selector": 1,
+      "bytes": "1900"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 121,
+      "selector": 1,
+      "bytes": "83b0"
+    },
+    {
+      "file": "basic-thumb-instructions.s.cs",
+      "line": 122,
+      "selector": 1,
+      "bytes": "ffb0"
+    },
+    {
+      "file": "basic-thumb2-instructions.s.cs",
+      "line": 61,
+      "selector": 1,
+      "bytes": "ffaf"
+    },
+    {
+      "file": "basic-thumb2-instructions.s.cs",
+      "line": 321,
+      "selector": 1,
+      "bytes": "024f"
+    },
+    {
+      "file": "basic-thumb2-instructions.s.cs",
+      "line": 324,
+      "selector": 1,
+      "bytes": "ff4c"
+    },
+    {
+      "file": "basic-thumb2-instructions.s.cs",
+      "line": 1004,
+      "selector": 1,
+      "bytes": "00f80019"
+    },
+    {
+      "file": "basic-thumb2-instructions.s.cs",
+      "line": 1340,
+      "selector": 1,
+      "bytes": "0349"
+    },
+    {
+      "file": "thumb2-narrow-dp.ll.cs",
+      "line": 31,
+      "selector": 1,
+      "bytes": "05b0"
+    },
+    {
+      "file": "thumb_rewrites.s.cs",
+      "line": 10,
+      "selector": 1,
+      "bytes": "08b0"
+    },
+    {
+      "file": "thumb_rewrites.s.cs",
+      "line": 11,
+      "selector": 1,
+      "bytes": "fead"
+    },
+    {
+      "file": "thumb_rewrites.s.cs",
+      "line": 18,
+      "selector": 1,
+      "bytes": "84b0"
+    }
+  ]
+}

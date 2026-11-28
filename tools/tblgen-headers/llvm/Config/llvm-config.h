@@ -1,0 +1,17 @@
+#ifndef LLVM_CONFIG_H
+#define LLVM_CONFIG_H
+
+#define LLVM_DEFAULT_TARGET_TRIPLE "aarch64-unknown-linux-ohos"
+#define LLVM_ENABLE_THREADS 1
+#define LLVM_HAS_ATOMICS 1
+#define LLVM_HOST_TRIPLE "aarch64-unknown-linux-ohos"
+#define LLVM_ON_UNIX 1
+#define LLVM_VERSION_MAJOR 17
+#define LLVM_VERSION_MINOR 0
+#define LLVM_VERSION_PATCH 6
+#define LLVM_VERSION_STRING "17.0.6"
+#define LLVM_VERSION_PRINTER_SHOW_HOST_TARGET_INFO 1
+#define LLVM_HAVE_LINK_VERSION_SCRIPT 1
+#define HAVE_SYSEXITS_H 1
+
+#endif

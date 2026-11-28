@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "name": "capstone",
+      "version": "5.0.3",
+      "archiveSha256": "3970c63ca1f8755f2c8e69b41432b710ff634f1b45ee4e5351defec4ec8e1753",
+      "url": "https://codeload.github.com/capstone-engine/capstone/tar.gz/refs/tags/5.0.3",
+      "members": [
+        "suite/MC/AArch64",
+        "LICENSE.TXT",
+        "LICENSE_LLVM.TXT"
+      ],
+      "files": {
+        "suite/MC/AArch64/basic-a64-instructions.s.cs": "1292a2343ea25984b90cf4d8130628c2ca537a06a86f57223973b5a99237d6de",
+        "suite/MC/AArch64/gicv3-regs.s.cs": "7255999b88af15531e0b86dfd9c49d5daeca32e8808d3ae3d048c3413b141640",
+        "suite/MC/AArch64/neon-2velem.s.cs": "104b96009a74e6943d655fb919d4f93e406f2c447e7f8292078671f1e336b026",
+        "suite/MC/AArch64/neon-3vdiff.s.cs": "134e390bdc8a6460debdda6ce47db652e29cf353c2bd1c69cdc83161ad94cab3",
+        "suite/MC/AArch64/neon-aba-abd.s.cs": "d567bb358be474fc0ac3abe61b66b03c6300f6c6ba739fa50f3c782596c60cf9",
+        "suite/MC/AArch64/neon-across.s.cs": "14373f468c1422ebf94ccc51e19fd5a57162154266d0381eaf0dc50caee9f8d5",
+        "suite/MC/AArch64/neon-add-pairwise.s.cs": "abdc1133f6efcf48ff7c5ca1c60d8ea4ff661f70eb655a06d9fe49b86bb88057",
+        "suite/MC/AArch64/neon-add-sub-instructions.s.cs": "a4236cb970dc86f27ce9eeb793f857df5e705ee1762f9de39677962a0c5d50c4",
+        "suite/MC/AArch64/neon-bitwise-instructions.s.cs": "064edb75f83045d0a6ae3695cc083def3b662237908849f29979b8e5a3a029f0",
+        "suite/MC/AArch64/neon-compare-instructions.s.cs": "23c921b4f10ec8b47680222abc3a3e56854f6e0887b922489b0dadaeda2de2c8",
+        "suite/MC/AArch64/neon-crypto.s.cs": "aea41c71c88561b53e375dc60b0b7ed0e48981364620f7e7a9825ce09639c5f2",
+        "suite/MC/AArch64/neon-extract.s.cs": "e65c1d4123d72d2d7699c06022f198bb9a929be44f59acb10150376efa475f89",
+        "suite/MC/AArch64/neon-facge-facgt.s.cs": "443ee4e9b279757861474309076384367324190a68096ce0dc4dfaee9e30abbe",
+        "suite/MC/AArch64/neon-frsqrt-frecp.s.cs": "298b47c8cc1a358955cd5ce8a712eff2989a79ff0fc7559dd4a6cd8a0fc4989b",
+        "suite/MC/AArch64/neon-halving-add-sub.s.cs": "17d66de1d3edec8b290f51c26df142f88cc15e6219182e71d681fcc75d12256b",
+        "suite/MC/AArch64/neon-max-min-pairwise.s.cs": "7101c0700d1b8d3cfd82a722d9e7b7cda32884ed86a7f0d1de96695ca9bc3b43",
+        "suite/MC/AArch64/neon-max-min.s.cs": "650398fa41157549bdabec09cdaeb3fa20fd21fd7bbb767ae78754089ed03a78",
+        "suite/MC/AArch64/neon-mla-mls-instructions.s.cs": "f56db7255dda39fc8933715a72f7fd99036be9a68f007be16254537dae4e0232",
+        "suite/MC/AArch64/neon-mov.s.cs": "5bd6bc0fc1d050075a12e72cc86c4b5e4e765babc326fd85a57c8dca779abacc",
+        "suite/MC/AArch64/neon-mul-div-instructions.s.cs": "1a45347d0ed37f9fee522df000385ae4b543c01fa78364047cc96b0c92af07c4",
+        "suite/MC/AArch64/neon-perm.s.cs": "2dd1e7c3125027ec0ff2025407a405a3d684e1be78baa594cabf5be96f17b43a",
+        "suite/MC/AArch64/neon-rounding-halving-add.s.cs": "316773373717aa533b425be956bcb60909c6b47821ae3070f5964ac3a67cc623",
+        "suite/MC/AArch64/neon-rounding-shift.s.cs": "5d6132511dfdba59caf668e39bffccfdaf7f2da09f4ae9e4bbfacaa77d348114",
+        "suite/MC/AArch64/neon-saturating-add-sub.s.cs": "ee5b4fd301c2aed846363d7a0dfa0c6939e2500137ed74d78f1824b9424dd0a6",
+        "suite/MC/AArch64/neon-saturating-rounding-shift.s.cs": "2417b59607b59b05a5c1b8321bbc301d3593c511fa0e5695a6c7f7d5896df3e5",
+        "suite/MC/AArch64/neon-saturating-shift.s.cs": "5558154e049958f68ad259402e7ad4c4d2543f5b2bdaba9905ccc07384316c88",
+        "suite/MC/AArch64/neon-scalar-abs.s.cs": "28afc84669384cb81a3860e95cca6431f5103ac86aad61e8f67f38baed11bc9c",
+        "suite/MC/AArch64/neon-scalar-add-sub.s.cs": "1aa025a28f0913bc1bb918f56a599c55755b2f075e254087bc8a4563036a30f2",
+        "suite/MC/AArch64/neon-scalar-by-elem-mla.s.cs": "1d8bd5983f1ef8f468b8ddc15d50bb26ee90edbd2d74ecd854ce9730bed41795",
+        "suite/MC/AArch64/neon-scalar-by-elem-mul.s.cs": "eaeab67274a7c6ef2d82f91cf923b4750132bed8b2ce4a6ca6ef0fd2531a3990",
+        "suite/MC/AArch64/neon-scalar-by-elem-saturating-mla.s.cs": "140cdc83409543b622864cb94d9bae8a3d7272773ce2300da16fb433f58fbe08",
+        "suite/MC/AArch64/neon-scalar-by-elem-saturating-mul.s.cs": "d23384aeaa2fa409b154eda0aa8c7352fc3606441eaa586752208c3898cc085a",
+        "suite/MC/AArch64/neon-scalar-compare.s.cs": "8f84165ff38b94523320f46c5607ec88a7da165cafe9acdebf174ae2efaa8c04",
+        "suite/MC/AArch64/neon-scalar-cvt.s.cs": "acf6512c5f1bd946cff016e6c271f0420ed25383c6c470b760b183da6258887f",
+        "suite/MC/AArch64/neon-scalar-dup.s.cs": "994d2df5b1ca49353b232acaabbc260b6c322f4a4dde053525b874943a8cda7d",
+        "suite/MC/AArch64/neon-scalar-extract-narrow.s.cs": "06824729f5051437d117fd8e27273beb4b15485fcadb058b55cb5de1875c458f",
+        "suite/MC/AArch64/neon-scalar-fp-compare.s.cs": "1de58818c04a2463991c813cba1aa0003c2e0ba1ef0c29c706251cd8718a30c8",
+        "suite/MC/AArch64/neon-scalar-mul.s.cs": "f070b37592cc29bd2eea07e0e80acb90a2bc8f6d15f86a063dd871790d2a1a9f",
+        "suite/MC/AArch64/neon-scalar-neg.s.cs": "c83407e08dc895c50890c16e7731eb4f7f21c7635f1faa456c48b15e13217a6a",
+        "suite/MC/AArch64/neon-scalar-recip.s.cs": "0e7844f1b49173c99c07d259780b940341bd8826c17055d744228e16b4d52b68",
+        "suite/MC/AArch64/neon-scalar-reduce-pairwise.s.cs": "0f352da1e7311bf560ec1ba5f279c3b26dd42b9b00d64215f18dd3ea1363b03c",
+        "suite/MC/AArch64/neon-scalar-rounding-shift.s.cs": "810b06a56b1ece6fd5a6477ef8bf339820adbc85a4b71d4d47cd96e01c286a01",
+        "suite/MC/AArch64/neon-scalar-saturating-add-sub.s.cs": "c5f7d85f60732ca5db485111d12e07d73e3cb9c1979b6fc5cd57d641217536d9",
+        "suite/MC/AArch64/neon-scalar-saturating-rounding-shift.s.cs": "33f0348ba4acb4fe0dc72f65804a55908022fefd9d66a0649df3a08aad6cbdb2",
+        "suite/MC/AArch64/neon-scalar-saturating-shift.s.cs": "7c755bea0cbb92a03aa0a391f8b2c20b0b72ed11761089af6a0790f0c03a4780",
+        "suite/MC/AArch64/neon-scalar-shift-imm.s.cs": "137049d0c2325959a820bedc99124440505844a216ab29365e095dd6df805587",
+        "suite/MC/AArch64/neon-scalar-shift.s.cs": "4c500d531f4675cee2e1a39044549ff53355b4946d1f03f66469cbd11aa0792d",
+        "suite/MC/AArch64/neon-shift-left-long.s.cs": "b53998ae8179163bdab61d206eca47de7a60b7a12a2031da513ca3f6f49e2f2c",
+        "suite/MC/AArch64/neon-shift.s.cs": "d19823fed23c8b8d8d56d7287f88dfe23c47dbd4b425a882cda3381556d09b14",
+        "suite/MC/AArch64/neon-simd-copy.s.cs": "b4ff7bc0e4934b902edd1e78ac7d31e34241e62ff66e5b80a4d0df2c82c7d50a",
+        "suite/MC/AArch64/neon-simd-ldst-multi-elem.s.cs": "9beaa87568db42bca7f028df9ec8f5f7aa16edf4916ee6ee541e4c27b3bc94ce",
+        "suite/MC/AArch64/neon-simd-ldst-one-elem.s.cs": "98f8a9b087358d783561cc6766f23d7361c9436aebdfd7940b57d8fcaec46249",
+        "suite/MC/AArch64/neon-simd-misc.s.cs": "1c2516e92d3d5aeb11d91887e7665e36942ce724b5c11f33f4fe8963a3fc0963",
+        "suite/MC/AArch64/neon-simd-post-ldst-multi-elem.s.cs": "656d8f3c1b204ec8d220719be4a41adbc56a6ff3e8d40252f714a990f1701ff2",
+        "suite/MC/AArch64/neon-simd-shift.s.cs": "9d92e481b331f6111d3092aba30a197517a43901c0b2d4a35ddf126beda4dfd3",
+        "suite/MC/AArch64/neon-tbl.s.cs": "94ab9c058f30e3e3552060331d1ec1cf375e3d4f0211f901a460895e27696ed3",
+        "suite/MC/AArch64/trace-regs.s.cs": "d72c4b28d1e8da5923ab4095dbc7be71ab8917c6b53bd436bbaa0b549f7a6327",
+        "LICENSE.TXT": "65e9ed46a59976eda8f5bd1ea79a680dea38dd299c760bc9a8d87a764ef5029b",
+        "LICENSE_LLVM.TXT": "dfdca2d7fdbabfd937f9dc41b7f61647b0e6cb1f9ee767ecb4520f979ebe91da"
+      },
+      "licenseFiles": [
+        "LICENSE.TXT",
+        "LICENSE_LLVM.TXT"
+      ]
+    },
+    {
+      "name": "keystone",
+      "version": "0.9.2",
+      "archiveSha256": "c9b3a343ed3e05ee168d29daf89820aff9effb2c74c6803c2d9e21d55b5b7c24",
+      "url": "https://codeload.github.com/keystone-engine/keystone/tar.gz/refs/tags/0.9.2",
+      "members": [
+        "suite/regress",
+        "COPYING",
+        "suite/test-all.sh",
+        "suite/test_roundtrips.py",
+        "samples/sample.c"
+      ],
+      "files": {
+        "suite/regress/LICENSE": "2b16ef2d08597fccc3ffa8a8872e387e4b08e333e11b29c0bbb24f9d2167ac41",
+        "suite/regress/all_archs_branch_addr.py": "5decdb69e0220524c84808afac354dae5637ec2a9c9f3d4897613e11dd904f0d",
+        "suite/regress/test_all_archs.py": "23001f1c9ba462c39fecc55a3199c5c8bf8d8be28c8f58f740e23a578d45e5f9",
+        "COPYING": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+        "suite/test-all.sh": "9676b7c4384f48a42a37ff10abcd842b8b9362f07e03667c1283852cebbdab28",
+        "suite/test_roundtrips.py": "4d55e1f34f95b3b46495ceab436e0ed4d57c9482448e50563d1ea6d1b2e48abe",
+        "samples/sample.c": "d835f9f2c219dc41ee61001050fe2ee0bcb3783df8232f90987d833ee8c9de86"
+      },
+      "licenseFiles": [
+        "COPYING",
+        "suite/regress/LICENSE"
+      ],
+      "a64Scope": {
+        "active": [
+          {
+            "file": "suite/regress/all_archs_branch_addr.py",
+            "caseCount": 2,
+            "mode": "AArch64-LE",
+            "kind": "exact-bytes"
+          },
+          {
+            "file": "suite/regress/test_all_archs.py",
+            "caseCount": 1,
+            "mode": "AArch64-LE",
+            "kind": "exact-bytes"
+          }
+        ],
+        "reviewed": [
+          {
+            "file": "suite/test-all.sh",
+            "reason": "AArch64 smoke uses the big-endian mode"
+          },
+          {
+            "file": "suite/test_roundtrips.py",
+            "reason": "no AArch64 case"
+          },
+          {
+            "file": "samples/sample.c",
+            "reason": "repeats the test_all_archs load example without a byte assertion"
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "capstoneCases": 4400,
+    "capstoneDisabledLines": 178,
+    "keystoneCases": 3
+  }
+}

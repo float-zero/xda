@@ -1,0 +1,81 @@
+{
+  "source": "../usecases/xre",
+  "revision": "2e83ffc34343b130d6a57162a870d118c866d9b4",
+  "files": [
+    {
+      "file": "sample.class",
+      "sha256": "cfbb34f0c0506bef9e2c4355d76ca7b76005d58fafc8e21132678694b4cfc69b",
+      "source": "xre/xs/sample.class"
+    },
+    {
+      "file": "modern.class",
+      "sha256": "10121c14fcd8250a94f027e818efaa922cc61fa71add16847b047d0a9efeb05a",
+      "source": "xre/xs/modern.class"
+    },
+    {
+      "file": "java/xre/fixture/Full.class",
+      "sha256": "98381b45cccff7b049b022c8c3be2bb04d8b1bcbfa628dbc7ab61672c40ae9ac",
+      "source": "xre/xs/fixtures/java/xre/fixture/Full.class"
+    },
+    {
+      "file": "java/xre/fixture/AllValues.class",
+      "sha256": "ede7b67c4353ce37eb4f1785fe135064c65b3757bf62225513235d0383b1c189",
+      "source": "xre/xs/fixtures/java/xre/fixture/AllValues.class"
+    },
+    {
+      "file": "java/module/module-info.class",
+      "sha256": "706a68c2255cb85babf5835b216f06bd0b1b9410ee5ba1f5e1dc17d2d8be073f",
+      "source": "xre/xs/fixtures/java/module/module-info.class"
+    },
+    {
+      "file": "java/module/xre/modulefixture/Main.class",
+      "sha256": "178ae9d042508294d1b3742559351b7fdab33264745e713467dc307e3dbd685e",
+      "source": "xre/xs/fixtures/java/module/xre/modulefixture/Main.class"
+    },
+    {
+      "file": "java/xre/fixture/Circle.class",
+      "sha256": "202e0c0a8828a24537342e329305298529fa386693bfaa89b4cc15c0ce39aeca",
+      "source": "xre/xs/fixtures/java/xre/fixture/Circle.class"
+    },
+    {
+      "file": "java/xre/fixture/Full$1.class",
+      "sha256": "7b5e7263813dcfeeb0319f86b19d308fb786e9edae94b5b26e00b4c010330f60",
+      "source": "xre/xs/fixtures/java/xre/fixture/Full$1.class"
+    },
+    {
+      "file": "java/xre/fixture/Full$Inner.class",
+      "sha256": "af05bfcf40c5c21cf3e396527e43c99b580cbf7680a1a1cfa2c5a5967fc35f9e",
+      "source": "xre/xs/fixtures/java/xre/fixture/Full$Inner.class"
+    },
+    {
+      "file": "java/xre/fixture/Full$Point.class",
+      "sha256": "8897c6929f19a492c92a74f47c9645c55ab2073149142a68e2d83739992e07f0",
+      "source": "xre/xs/fixtures/java/xre/fixture/Full$Point.class"
+    },
+    {
+      "file": "java/xre/fixture/Hidden.class",
+      "sha256": "651a03f02fd642f76387ef84d21b34fc10d631551dcbe0115722eb7868cb11be",
+      "source": "xre/xs/fixtures/java/xre/fixture/Hidden.class"
+    },
+    {
+      "file": "java/xre/fixture/Mark.class",
+      "sha256": "dba0501552c3748dcf85aaadb5ed49125b31b0cb44bf89f0fd6f9e80b7ee91cb",
+      "source": "xre/xs/fixtures/java/xre/fixture/Mark.class"
+    },
+    {
+      "file": "java/xre/fixture/Mode.class",
+      "sha256": "250161474ce78ee1210bb1bc394e2f90ba562995654d931e79b51b344fe9de55",
+      "source": "xre/xs/fixtures/java/xre/fixture/Mode.class"
+    },
+    {
+      "file": "java/xre/fixture/Nested.class",
+      "sha256": "420d232aff22501b2bf06c5afbe790d9d87f0b405bb3305b0cd87f12338edb73",
+      "source": "xre/xs/fixtures/java/xre/fixture/Nested.class"
+    },
+    {
+      "file": "java/xre/fixture/Shape.class",
+      "sha256": "aa57697436526538c9748ca7c840f5d3263561e98f2f0141551fe5f2e8105af0",
+      "source": "xre/xs/fixtures/java/xre/fixture/Shape.class"
+    }
+  ]
+}

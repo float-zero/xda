@@ -1,0 +1,6 @@
+DecoderEmitter.patch
+AsmMatcherEmitter.patch
+X86DisassemblerTables.patch
+AsmWriterEmitter.patch
+X86RecognizableInstr.patch
+CompressInstEmitter.patch

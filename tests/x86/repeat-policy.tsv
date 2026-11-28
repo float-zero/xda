@@ -1,0 +1,139 @@
+32	1	f30fa7c0	rep xstore
+32	1	0fa7c0	xstore
+32	1	0fa7c8	xcryptecb
+32	1	f20fa7c8	repne xcryptecb
+32	1	f30fa7c8	xcryptecb
+32	1	f20fa4c801	repne shld eax, ecx, 1
+32	1	f30fa4c801	rep shld eax, ecx, 1
+64	1	f30f10c1	rep movss xmm0, xmm1
+64	1	f30f10c1	repne movss xmm0, xmm1
+64	1	c5f858c1	rep vaddps xmm0, xmm0, xmm1
+64	1	f3c3	rep ret
+64	1	f3a4	rep movsb
+64	1	f2ae	repne scasb
+64	1	f2a4	repne movsb
+64	1	f2a6	repne cmpsb
+64	1	f3aa	rep stosb
+64	1	f2aa	repne stosb
+16	1	f30fa7c0
+16	1	0fa7c0
+16	1	f20fa7c0
+16	1	f30fa7c8
+16	1	0fa7c8
+16	1	f20fa7c8
+16	1	f3c3
+16	1	f2c3
+16	1	f389c8
+16	1	f38908
+16	1	f287c8
+16	1	f28708
+16	1	f2f090
+16	1	f30fa7
+16	1	66d1c0
+32	1	f30fa7c0
+32	1	0fa7c0
+32	1	f20fa7c0
+32	1	f30fa7c8
+32	1	0fa7c8
+32	1	f20fa7c8
+32	1	f3c3
+32	1	f2c3
+32	1	f389c8
+32	1	f38908
+32	1	f287c8
+32	1	f28708
+32	1	f2f090
+32	1	f30fa7
+32	1	66d1c0
+64	1	f30fa7c0
+64	1	0fa7c0
+64	1	f20fa7c0
+64	1	f30fa7c8
+64	1	0fa7c8
+64	1	f20fa7c8
+64	1	f3c3
+64	1	f2c3
+64	1	f389c8
+64	1	f38908
+64	1	f287c8
+64	1	f28708
+64	1	f2f090
+64	1	f30fa7
+64	1	66d1c0
+64	1	6648f3d1c0
+64	1	6648d1c0
+64	1	f3c3	xrelease mov eax, ecx
+16	1	f30fa7c0	rep xstorerng
+16	1	0fa7c0	xstorerng
+16	1	f20fa7c0	repne xstorerng
+16	1	f30fa7c8	xcryptecb
+16	1	0fa7c8	rep xcryptecb
+16	1	f20fa7c8	repne xcryptecb
+16	1	f30fa6c8	xsha1
+16	1	0fa6c8	rep xsha1
+16	1	f30fa6d0	xsha256
+16	1	f30fa7
+16	1	f390	pause
+16	1	f20fa4c801	repne shld eax, ecx, 1
+16	1	f30fa4c801	rep shld eax, ecx, 1
+32	1	f30fa7c0	rep xstorerng
+32	1	0fa7c0	xstorerng
+32	1	f20fa7c0	repne xstorerng
+32	1	f30fa7c8	xcryptecb
+32	1	0fa7c8	rep xcryptecb
+32	1	f20fa7c8	repne xcryptecb
+32	1	f30fa6c8	xsha1
+32	1	0fa6c8	rep xsha1
+32	1	f30fa6d0	xsha256
+32	1	f30fa7
+32	1	f390	pause
+32	1	f20fa4c801	repne shld eax, ecx, 1
+32	1	f30fa4c801	rep shld eax, ecx, 1
+64	1	f30fa7c0	rep xstorerng
+64	1	0fa7c0	xstorerng
+64	1	f20fa7c0	repne xstorerng
+64	1	f30fa7c8	xcryptecb
+64	1	0fa7c8	rep xcryptecb
+64	1	f20fa7c8	repne xcryptecb
+64	1	f30fa6c8	xsha1
+64	1	0fa6c8	rep xsha1
+64	1	f30fa6d0	xsha256
+64	1	f30fa7
+64	1	f390	pause
+64	1	f20fa4c801	repne shld eax, ecx, 1
+64	1	f30fa4c801	rep shld eax, ecx, 1
+64	1	f389c8	xrelease mov eax, ecx
+64	1	f38908	xrelease mov dword ptr [rax], ecx
+64	1	f287c8	xacquire xchg eax, ecx
+64	1	f28708	xacquire xchg dword ptr [rax], ecx
+64	1	f30f10c1	rep movss xmm0, xmm1
+64	1	f3c5f858c1	rep vaddps xmm0, xmm0, xmm1
+64	1	f2f090	xacquire lock nop
+64	1	f2f00108	xacquire lock add dword ptr [rax], ecx
+64	1	f2f0
+64	1	f3f0
+64	1	f2f001
+64	1	f3c700
+64	1	f2f001c8	xacquire lock add eax, ecx
+64	1	f2f08b08	xacquire lock mov ecx, dword ptr [rax]
+64	1	f2f01108	xacquire lock adc dword ptr [rax], ecx
+64	1	f3f0f718	xrelease lock neg dword ptr [rax]
+64	1	f3f0f710	xrelease lock not dword ptr [rax]
+64	1	f3f00108	xrelease lock add dword ptr [rax], ecx
+64	1	f2f00fb108	xacquire lock cmpxchg dword ptr [rax], ecx
+64	1	f3488908	xrelease mov qword ptr [rax], rcx
+64	1	f3668908	xrelease mov word ptr [rax], cx
+64	1	f2488708	xacquire xchg qword ptr [rax], rcx
+64	1	f34889c8	xrelease mov rax, rcx
+64	1	f24887c8	xacquire xchg rax, rcx
+64	1	f34889
+64	1	f348c700
+64	1	64f38908	xrelease mov dword ptr fs:[rax], ecx
+64	1	66f2f00108	xacquire lock add word ptr [rax], cx
+64	1	66f38908	xrelease mov word ptr [rax], cx
+64	1	64f2f08708	xacquire lock xchg dword ptr fs:[rax], ecx
+64	1	64f2f090	xacquire lock nop
+64	1	64f3f2c60000
+64	1	64f2f3c60000
+64	1	66f2f001
+64	1	67f38908	xrelease mov dword ptr [eax], ecx

@@ -1,0 +1,45 @@
+32	ADCrsi	adc r0, r1, r2, lsl #7
+32	ADCrsr	adc r0, r1, r2, ror r3
+32	ADDrsi	add r0, r1, r2, lsl #7
+32	ADDrsr	add r0, r1, r2, ror r3
+32	ANDrsi	and r0, r1, r2, lsl #7
+32	ANDrsr	and r0, r1, r2, ror r3
+32	BICrsi	bic r0, r1, r2, lsl #7
+32	BICrsr	bic r0, r1, r2, ror r3
+32	CMNzrsi	cmn r1, r2, lsl #7
+32	CMNzrsr	cmn r1, r2, ror r3
+32	CMPrsi	cmp r1, r2, lsl #7
+32	CMPrsr	cmp r1, r2, ror r3
+32	EORrsi	eor r0, r1, r2, lsl #7
+32	EORrsr	eor r0, r1, r2, ror r3
+32	MVNsi	mvn r0, r2, lsl #7
+32	MVNsr	mvn r0, r2, ror r3
+32	ORRrsi	orr r0, r1, r2, lsl #7
+32	ORRrsr	orr r0, r1, r2, ror r3
+32	RSBrsi	rsb r0, r1, r2, lsl #7
+32	RSBrsr	rsb r0, r1, r2, ror r3
+32	RSCrsi	rsc r0, r1, r2, lsl #7
+32	RSCrsr	rsc r0, r1, r2, ror r3
+32	SBCrsi	sbc r0, r1, r2, lsl #7
+32	SBCrsr	sbc r0, r1, r2, ror r3
+32	SUBrsi	sub r0, r1, r2, lsl #7
+32	SUBrsr	sub r0, r1, r2, ror r3
+32	TEQrsi	teq r1, r2, lsl #7
+32	TEQrsr	teq r1, r2, ror r3
+32	TSTrsi	tst r1, r2, lsl #7
+32	TSTrsr	tst r1, r2, ror r3
+16	t2ADCrs	adc.w r0, r1, r2, lsl #7
+16	t2ADDrs	add.w r0, r1, r2, lsl #7
+16	t2ANDrs	and.w r0, r1, r2, lsl #7
+16	t2BICrs	bic.w r0, r1, r2, lsl #7
+16	t2CMNzrs	cmn.w r1, r2, lsl #7
+16	t2CMPrs	cmp.w r1, r2, lsl #7
+16	t2EORrs	eor.w r0, r1, r2, lsl #7
+16	t2MVNs	mvn.w r0, r2, lsl #7
+16	t2ORNrs	orn r0, r1, r2, lsl #7
+16	t2ORRrs	orr.w r0, r1, r2, lsl #7
+16	t2RSBrs	rsb r0, r1, r2, lsl #7
+16	t2SBCrs	sbc.w r0, r1, r2, lsl #7
+16	t2SUBrs	sub.w r0, r1, r2, lsl #7
+16	t2TEQrs	teq.w r1, r2, lsl #7
+16	t2TSTrs	tst.w r1, r2, lsl #7

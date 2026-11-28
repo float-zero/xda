@@ -1,0 +1,233 @@
+--- a/AsmWriterEmitter.cpp
++++ b/AsmWriterEmitter.cpp
+@@ -12,6 +12,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "AsmWriterInst.h"
++#include "XdaTableGenHooks.h"
+ #include "CodeGenInstAlias.h"
+ #include "CodeGenInstruction.h"
+ #include "CodeGenRegisters.h"
+@@ -64,7 +65,12 @@
+   AsmWriterEmitter(RecordKeeper &R);
+ 
+   void run(raw_ostream &o);
++  xda::WriterModel *XdaModel = nullptr;
++  int XdaWriterIndex = -1;
++  xda::WriterContents XdaContents = xda::WriterContents::AliasesOnly;
+ private:
++  Record *getXdaAsmWriter();
++  void collectXdaCanonicalWriter();
+   void EmitGetMnemonic(
+       raw_ostream &o,
+       std::vector<std::vector<std::string>> &TableDrivenOperandPrinters,
+@@ -682,6 +688,8 @@
+   unsigned NumMIOps;
+ 
+ public:
++  xda::WriterAlias XdaAlias{};
++
+   IAPrinter(std::string R, std::string AS, unsigned NumMIOps)
+       : Result(std::move(R)), AsmString(std::move(AS)), NumMIOps(NumMIOps) {}
+ 
+@@ -727,6 +735,33 @@
+     return std::make_pair(StringRef(Start, I - Start), Next);
+   }
+ 
++  void collectAliasProgram(ArrayRef<std::pair<std::string, bool>> Methods) {
++    StringRef ASM(AsmString);
++    auto I = ASM.begin(), E = ASM.end();
++    while (I != E) {
++      if (*I != '$') {
++        auto Start = I++;
++        while (I != E && *I != '$')
++          ++I;
++        XdaAlias.Program.push_back({xda::AliasPrintKind::Text,
++                                    StringRef(Start, I - Start).str(), "", 0});
++        continue;
++      }
++      if (++I == E) PrintFatalError("xda: malformed writer alias operand");
++      StringRef Name;
++      std::tie(Name, I) = parseName(I, E);
++      const auto Op = OpMap.find(Name);
++      if (Op == OpMap.end()) PrintFatalError("xda: unbound writer alias operand");
++      auto [Operand, Method] = Op->second;
++      if (Method != -1 && static_cast<unsigned>(Method) >= Methods.size())
++        PrintFatalError("xda: unbound writer alias helper");
++      XdaAlias.Program.push_back({xda::AliasPrintKind::Operand, "",
++                                  Method == -1 ? "printOperand" : Methods[Method].first,
++                                  static_cast<unsigned>(Operand),
++                                  Method != -1 && Methods[Method].second});
++    }
++  }
++
+   std::string formatAliasString(uint32_t &UnescapedSize) {
+     // Directly mangle mapped operands into the string. Each operand is
+     // identified by a '$' sign followed by a byte identifying the number of the
+@@ -800,8 +835,42 @@
+ 
+ } // end anonymous namespace
+ 
++Record *AsmWriterEmitter::getXdaAsmWriter() {
++  if (XdaWriterIndex < 0) return Target.getAsmWriter();
++  const auto Writers = Target.getTargetRecord()->getValueAsListOfDefs("AssemblyWriters");
++  if (unsigned(XdaWriterIndex) >= Writers.size())
++    PrintFatalError("xda: invalid assembly writer variant");
++  return Writers[XdaWriterIndex];
++}
++
++void AsmWriterEmitter::collectXdaCanonicalWriter() {
++  const auto Variant = getXdaAsmWriter()->getValueAsInt("Variant");
++  if (Variant < 0) PrintFatalError("xda: invalid assembly writer variant");
++  XdaModel->Canonical.resize(NumberedInstructions.size());
++  for (unsigned UID=0; UID<NumberedInstructions.size(); ++UID) {
++    const auto &Instruction = *NumberedInstructions[UID];
++    if (Instruction.AsmString.empty()) continue;
++    const AsmWriterInst Writer(Instruction, UID, Variant);
++    auto &Program = XdaModel->Canonical[UID];
++    for (const auto &Op : Writer.Operands) {
++      using Kind=xda::WriterCommandKind;
++      switch (Op.OperandType) {
++      case AsmWriterOperand::isLiteralTextOperand:
++        Program.push_back({Kind::Text, Op.Str, "", 0, false, ""});
++        break;
++      case AsmWriterOperand::isMachineInstrOperand:
++        Program.push_back({Kind::Operand, "", Op.Str, Op.MIOpNo, Op.PCRel, Op.MiModifier});
++        break;
++      case AsmWriterOperand::isLiteralStatementOperand:
++        Program.push_back({Kind::Statement, Op.Str, "", 0, false, ""});
++        break;
++      }
++    }
++  }
++}
++
+ void AsmWriterEmitter::EmitPrintAliasInstruction(raw_ostream &O) {
+-  Record *AsmWriter = Target.getAsmWriter();
++  Record *AsmWriter = getXdaAsmWriter();
+ 
+   O << "\n#ifdef PRINT_ALIAS_INSTR\n";
+   O << "#undef PRINT_ALIAS_INSTR\n\n";
+@@ -868,6 +937,11 @@
+         NumMIOps += ResultInstOpnd.MINumOperands;
+ 
+       IAPrinter IAP(CGA.Result->getAsString(), FlatAliasAsmString, NumMIOps);
++      if (XdaModel) {
++        IAP.XdaAlias.Source = CGA.TheDef;
++        IAP.XdaAlias.Result = CGA.ResultInst->TheDef;
++        IAP.XdaAlias.OperandCount = NumMIOps;
++      }
+ 
+       unsigned MIOpNum = 0;
+       for (unsigned i = 0, e = LastOpNo; i != e; ++i) {
+@@ -928,6 +1002,9 @@
+               Record *R = CGA.ResultOperands[i].getRecord();
+               if (R->isSubClassOf("RegisterOperand"))
+                 R = R->getValueAsDef("RegClass");
++              if (XdaModel)
++                IAP.XdaAlias.Conditions.push_back(
++                    {xda::AliasConditionKind::RegisterClass, MIOpNum, R, 0});
+               IAP.addCond(std::string(
+                   formatv("AliasPatternCond::K_RegClass, {0}::{1}RegClassID",
+                           Namespace, R->getName())));
+@@ -934,4 +1011,8 @@
+             } else {
++              if (XdaModel)
++                IAP.XdaAlias.Conditions.push_back(
++                    {xda::AliasConditionKind::TiedRegister, MIOpNum, nullptr,
++                     IAP.getOpIndex(ROName)});
+               IAP.addCond(std::string(formatv(
+                   "AliasPatternCond::K_TiedReg, {0}", IAP.getOpIndex(ROName))));
+             }
+@@ -950,6 +1031,9 @@
+               } else
+                 break; // No conditions on this operand at all
+             }
++            if (XdaModel)
++              IAP.XdaAlias.Conditions.push_back(
++                  {xda::AliasConditionKind::Target, MIOpNum, Rec, 0});
+             IAP.addCond(
+                 std::string(formatv("AliasPatternCond::K_Custom, {0}", Entry)));
+           }
+@@ -963,6 +1047,9 @@
+           if (Imm != Imm32)
+             PrintFatalError("Matching an alias with an immediate out of the "
+                             "range of int32_t is not supported");
++          if (XdaModel)
++            IAP.XdaAlias.Conditions.push_back(
++                {xda::AliasConditionKind::Immediate, MIOpNum, nullptr, Imm});
+           IAP.addCond(std::string(
+               formatv("AliasPatternCond::K_Imm, uint32_t({0})", Imm32)));
+           break;
+@@ -969,5 +1056,8 @@
+         }
+         case CodeGenInstAlias::ResultOperand::K_Reg:
++          if (XdaModel)
++            IAP.XdaAlias.Conditions.push_back(
++                {xda::AliasConditionKind::Register, MIOpNum, RO.getRegister(), 0});
+           if (!CGA.ResultOperands[i].getRegister()) {
+             IAP.addCond(std::string(formatv(
+                 "AliasPatternCond::K_Reg, {0}::NoRegister", Namespace)));
+@@ -993,6 +1083,9 @@
+         });
+       }
+ 
++      if (XdaModel)
++        IAP.XdaAlias.Features.assign(ReqFeatures.begin(), ReqFeatures.end());
++
+       for (Record *const R : ReqFeatures) {
+         const DagInit *D = R->getValueAsDag("AssemblerCondDag");
+         auto *Op = dyn_cast<DefInit>(D->getOperator());
+@@ -1096,6 +1189,13 @@
+     }
+ 
+     if (UniqueIAPs.empty()) continue;
++    if (XdaModel) {
++      for (auto *IAP : UniqueIAPs) {
++        IAP->collectAliasProgram(PrintMethods);
++        XdaModel->Aliases.push_back(std::move(IAP->XdaAlias));
++      }
++      continue;
++    }
+ 
+     unsigned PatternStart = PatternCount;
+ 
+@@ -1299,6 +1399,12 @@
+ }
+ 
+ void AsmWriterEmitter::run(raw_ostream &O) {
++  if (XdaModel) {
++    if (XdaContents == xda::WriterContents::Complete)
++      collectXdaCanonicalWriter();
++    EmitPrintAliasInstruction(O);
++    return;
++  }
+   std::vector<std::vector<std::string>> TableDrivenOperandPrinters;
+   unsigned BitsLeft = 0;
+   unsigned AsmStrBits = 0;
+@@ -1309,5 +1415,25 @@
+   EmitPrintAliasInstruction(O);
+ }
+ 
++llvm::xda::WriterModel llvm::xda::collectWriterModel(RecordKeeper &Records, WriterContents Contents) {
++  WriterModel Model;
++  AsmWriterEmitter Emitter(Records);
++  Emitter.XdaModel = &Model;
++  Emitter.XdaContents = Contents;
++  Emitter.run(nulls());
++  return Model;
++}
++
++llvm::xda::WriterModel llvm::xda::collectWriterModel(RecordKeeper &Records,
++    unsigned WriterIndex, WriterContents Contents) {
++  WriterModel Model;
++  AsmWriterEmitter Emitter(Records);
++  Emitter.XdaModel = &Model;
++  Emitter.XdaContents = Contents;
++  Emitter.XdaWriterIndex = WriterIndex;
++  Emitter.run(nulls());
++  return Model;
++}
++
+ static TableGen::Emitter::OptClass<AsmWriterEmitter>
+     X("gen-asm-writer", "Generate assembly writer");

@@ -1,0 +1,65 @@
+--- a/CompressInstEmitter.cpp
++++ b/CompressInstEmitter.cpp
+@@ -67,6 +67,7 @@
+ #include "CodeGenInstruction.h"
+ #include "CodeGenRegisters.h"
+ #include "CodeGenTarget.h"
++#include "XdaCompressionHook.h"
+ #include "llvm/ADT/IndexedMap.h"
+ #include "llvm/ADT/SmallVector.h"
+ #include "llvm/ADT/StringMap.h"
+@@ -145,6 +146,7 @@
+   CompressInstEmitter(RecordKeeper &R) : Records(R), Target(R) {}
+ 
+   void run(raw_ostream &o);
++  std::vector<xda::CompressRow> collect();
+ };
+ } // End anonymous namespace.
+ 
+@@ -903,5 +905,46 @@
+   emitCompressInstEmitter(o, EmitterType::CheckCompress);
+ }
+ 
++std::vector<xda::CompressRow> CompressInstEmitter::collect() {
++  for (Record *R : Records.getAllDerivedDefinitions("CompressPat"))
++    evaluateCompressPat(R);
++  auto Convert = [](const OpData &Op) {
++    xda::CompressOperand Result;
++    Result.Tied = Op.TiedOpIdx;
++    switch (Op.Kind) {
++    case OpData::Operand:
++      Result.Kind = xda::CompressOperandKind::Copy;
++      Result.Operand = Op.Data.Operand;
++      break;
++    case OpData::Imm:
++      Result.Kind = xda::CompressOperandKind::Immediate;
++      Result.Immediate = Op.Data.Imm;
++      break;
++    case OpData::Reg:
++      Result.Kind = xda::CompressOperandKind::Register;
++      Result.Reg = Op.Data.Reg;
++      break;
++    }
++    return Result;
++  };
++  std::vector<xda::CompressRow> Rows;
++  for (const auto &Pattern : CompressPatterns) {
++    xda::CompressRow Row{Pattern.Source.TheDef, Pattern.Dest.TheDef,
++                         Pattern.IsCompressOnly, {}, {}, {}};
++    Row.Predicates.assign(Pattern.PatReqFeatures.begin(),
++                          Pattern.PatReqFeatures.end());
++    for (unsigned I = 0; I < Pattern.Source.Operands.size(); ++I)
++      Row.SourceOperands.push_back(Convert(Pattern.SourceOperandMap[I]));
++    for (unsigned I = 0; I < Pattern.Dest.Operands.size(); ++I)
++      Row.DestOperands.push_back(Convert(Pattern.DestOperandMap[I]));
++    Rows.push_back(std::move(Row));
++  }
++  return Rows;
++}
++
++std::vector<xda::CompressRow> xda::collectCompressionModel(RecordKeeper &RK) {
++  return CompressInstEmitter(RK).collect();
++}
++
+ static TableGen::Emitter::OptClass<CompressInstEmitter>
+     X("gen-compress-inst-emitter", "Generate compressed instructions.");

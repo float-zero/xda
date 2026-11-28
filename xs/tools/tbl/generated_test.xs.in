@@ -1,0 +1,34 @@
+import { USIZE_MAX } from "builtins";
+import labels from "../xda/core/names";
+# Build-only equality check against the independently validated structural pack.
+import names from "../xda/gen/@PREFIX@/names";
+import opcodes from "../xda/gen/@PREFIX@/opcode";
+import catalog from "../xda/gen/@PREFIX@/opcode_catalog";
+import generated from "../xda/gen/@PREFIX@/regs";
+import regs from "../xda/core/regs";
+import schema from "../tools/tbl/packv1";
+func numbers(actual:regs.UList, expected:Dsa[USize]) {
+    assert(actual.used == expected.len, 104); let i = 0u;
+    while i < actual.used do { assert(actual.data[i] == expected[i], 105); i = i + 1u; };
+};
+func texts(actual:labels.Catalog, expected:Dsa[Str]) {
+    assert(actual.used == expected.len, 106); let i = 0u;
+    while i < actual.used do { assert(actual.get(i)[..] == expected[i][..], 107); i = i + 1u; };
+};
+func main():USize {
+    let source = schema.validate(schema.read_input()); assert(source.error == 0u, 108);
+    assert(catalog.instruction_count() + 1u == source.fields[0u].count and names.feature_count() == source.fields[1u].count, 100);
+    assert(source.fields[0u].texts[catalog.instruction_count()][..] == "INSTRUCTION_LIST_END"[..], 112);
+    let i = 0u;
+    while i < catalog.instruction_count() do {
+        assert(catalog.opcode_from_id(i).to_str()[..] == source.fields[0u].texts[i][..], 109); i = i + 1u;
+    }; i = 0u;
+    while i < names.feature_count() do {
+        assert(names.feature_from_id(i).to_str()[..] == source.fields[1u].texts[i][..], 110); i = i + 1u;
+    };
+    let r = generated.build();
+    texts(r.names, source.fields[2u].texts); texts(r.class_names, source.fields[3u].texts);
+    numbers(r.class_starts, source.fields[4u].nums); numbers(r.class_regs, source.fields[5u].nums); numbers(r.enc, source.fields[6u].nums);
+    assert(catalog.opcode_from_id(USIZE_MAX) == opcodes.Opcode.Unknown, 111);
+    write_str("generated enum/registry equality with validated pack: OK\n"); 0u
+};

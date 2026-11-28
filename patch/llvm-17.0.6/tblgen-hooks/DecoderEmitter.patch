@@ -1,0 +1,81 @@
+--- a/DecoderEmitter.cpp
++++ b/DecoderEmitter.cpp
+@@ -12,6 +12,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "CodeGenHwModes.h"
++#include "XdaTableGenHooks.h"
+ #include "CodeGenInstruction.h"
+ #include "CodeGenTarget.h"
+ #include "InfoByHwMode.h"
+@@ -153,6 +154,7 @@
+ 
+ public:
+   std::string PredicateNamespace;
++  xda::DecoderModel *XdaModel = nullptr;
+ };
+ 
+ } // end anonymous namespace
+@@ -1215,7 +1217,18 @@
+   Decoders.insert(CachedHashString(Decoder));
+   // Now figure out the index for when we write out the table.
+   DecoderSet::const_iterator P = find(Decoders, Decoder.str());
+-  return (unsigned)(P - Decoders.begin());
++  unsigned Index = P - Decoders.begin();
++  if (auto *Model = Emitter->XdaModel; Model && Index == Model->Programs.size()) {
++    Model->Programs.emplace_back();
++    for (const auto &Operand : Operands.find(Opc)->second) {
++      xda::DecoderOperand Copy{Operand.Decoder, Operand.HasCompleteDecoder,
++                               Operand.InitValue, {}};
++      for (const auto &Field : Operand.Fields)
++        Copy.Fields.push_back({Field.Base, Field.Width, Field.Offset});
++      Model->Programs.back().push_back(std::move(Copy));
++    }
++  }
++  return Index;
+ }
+ 
+ // If ParenIfBinOp is true, print a surrounding () if Val uses && or ||.
+@@ -1320,6 +1333,9 @@
+   // Figure out the index into the predicate table for the predicate just
+   // computed.
+   unsigned PIdx = getPredicateIndex(TableInfo, PS.str());
++  if (auto *Model = Emitter->XdaModel;
++      Model && PIdx == Model->PredicateEncodings.size())
++    Model->PredicateEncodings.push_back(AllInstructions[Opc].EncodingDef);
+   SmallString<16> PBytes;
+   raw_svector_ostream S(PBytes);
+   encodeULEB128(PIdx, S);
+@@ -2563,9 +2579,15 @@
+     TableInfo.Table.push_back(MCD::OPC_Fail);
+ 
+     // Print the table to the output stream.
+-    emitTable(OS, TableInfo.Table, 0, FC.getBitWidth(), Opc.first.first);
++    if (XdaModel)
++      XdaModel->Tables.push_back({Opc.first.first, FC.getBitWidth(), TableInfo.Table});
++    else
++      emitTable(OS, TableInfo.Table, 0, FC.getBitWidth(), Opc.first.first);
+   }
+ 
++  if (XdaModel)
++    return;
++
+   // For variable instruction, we emit a instruction length table
+   // to let the decoder know how long the instructions are.
+   // You can see example usage in M68k's disassembler.
+@@ -2585,6 +2607,15 @@
+ 
+ namespace llvm {
+ 
++xda::DecoderModel xda::collectDecoderModel(RecordKeeper &RK,
++                                            StringRef PredicateNamespace) {
++  DecoderModel Model;
++  DecoderEmitter Emitter(RK, PredicateNamespace.str());
++  Emitter.XdaModel = &Model;
++  Emitter.run(nulls());
++  return Model;
++}
++
+ void EmitDecoder(RecordKeeper &RK, raw_ostream &OS,
+                  const std::string &PredicateNamespace) {
+   DecoderEmitter(RK, PredicateNamespace).run(OS);

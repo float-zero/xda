@@ -1,0 +1,3 @@
+[dependencies]
+core = { path = "../../xs/libs/xs_core" }
+std = { path = "../../xs/libs/xs_std" }

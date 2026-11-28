@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "upstream": "Capstone 5.0.3",
+  "archiveManifest": "sources.json",
+  "scope": "Explicit base-integer selection; not whole upstream architecture suites.",
+  "files": [
+    {
+      "file": "suite/MC/X86/intel-syntax-encoding.s.cs",
+      "sha256": "b91f6348ba6183249776f7161b6bbf8e26ee7fdd0746afedeb800d035910b5fc",
+      "arch": "x86",
+      "bits": 64,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "file": "suite/MC/RISCV/insn-riscv32.s.cs",
+      "sha256": "476f8e87276694ec57bfd7933388570f5339f90d637ddefb4fecc005e67b297f",
+      "arch": "riscv",
+      "bits": 32,
+      "lines": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "file": "suite/MC/RISCV/insn-riscv64.s.cs",
+      "sha256": "cfb40178ce573ba0f9fa9f801355c9f1dd8bf0f7f0160dcaf7e1545b6bc20a4e",
+      "arch": "riscv",
+      "bits": 64,
+      "lines": [
+        2,
+        3
+      ]
+    }
+  ]
+}

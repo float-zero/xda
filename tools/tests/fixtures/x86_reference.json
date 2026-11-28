@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "capstone": {
+      "commit": "a71a4e51180180ae1bb3364f09da10bb02e33dc5",
+      "license": "LICENSES/LICENSE.TXT; upstream LLVM material in LICENSES/LICENSE_LLVM.TXT",
+      "mc": "suite/MC/X86",
+      "streams": ["tests/issues/x86-prefixes.yaml", "tests/issues/x86-mandatory-prefixes.yaml", "tests/issues/x86-bitscan-prefixes.yaml", "tests/issues/x86-xacquire-xrelease.yaml", "tests/features/x86_jcc_mode.yaml", "tests/issues/issues.yaml"]
+    },
+    "keystone": {
+      "commit": "0d9567f08c0c23e8f604b2cad3d49450c93cfb40",
+      "license": "COPYING (GPL-2.0); normalized inputs and asserted results only"
+    }
+  },
+  "assembly": [
+    ["x86_address.py",17,32,"intel","0","nop","90"],
+    ["x86_address.py",19,32,"intel","9123ffe1","nop","90"],
+    ["x86_issue9.py",17,32,"intel","0","MOVZX ECX,WORD PTR SS:[EAX*2+EBP-0x68]","0fb74c4598"],
+    ["x86_issue9.py",20,32,"intel","0","AND DWORD PTR DS:[EAX+0x70],0xFFFFFFFD","836070fd"],
+    ["x86_issue9.py",23,32,"intel","0","MOV DWORD PTR [EBP-0x218],0x2080000","c785e8fdffff00000802"],
+    ["x86_issue9.py",26,32,"intel","0","MOV DWORD PTR [ESP-0x218],0x2080000","c78424e8fdffff00000802"],
+    ["x86_issue9.py",29,32,"intel","aa022104","JMP 0xAA022104","ebfe"],
+    ["x86_issue10.py",17,32,"intel","0","push 0xd","6a0d"],
+    ["x86_issue10.py",18,32,"intel","0","push word 0xd","666a0d"],
+    ["x86_issue10.py",19,32,"intel","0","push word 0x1234","66683412"],
+    ["x86_bigimm.py",29,32,"intel","0","MOV EAX, DWORD PTR [0xFFFFFFFF]","a1ffffffff"],
+    ["x86_shifts.py",16,32,"intel","0","shr eax, 1","d1e8"],
+    ["x86_shifts.py",17,32,"intel","0","shl dword ptr ss:[esp], 2","c1242402"],
+    ["x86_shifts.py",18,32,"intel","0","sar dword ptr ss:[0x10000000], 3","36c13d0000001003"],
+    ["x86_ss_default.py",17,32,"intel","0","MOV EAX,DWORD PTR SS:[ESP+8]","8b442408"],
+    ["x86_ss_default.py",18,32,"intel","0","MOV EAX,DWORD PTR SS:[EBP+8]","8b4508"],
+    ["x86_ss_default.py",23,32,"intel","0","MOV DWORD PTR SS:[EBP-0xC],0x1994000","c745f400409901"],
+    ["x86_ds_default.py",17,32,"intel","0","JMP DWORD PTR DS:[100]","ff2564000000"],
+    ["x86_int_3.py",17,32,"intel","0","int 3","cd03"],
+    ["x86_jmp0.py",19,32,"att","0","jmp 0","ebfe"],
+    ["x86_jmp0.py",29,32,"intel","0","jmp 0","ebfe"],
+    ["x86_jmp_ptr5.py",19,32,"att","0","jmpl *5","ff2505000000"],
+    ["x86_jmp_ptr5.py",25,32,"intel","0","jmp dword ptr [5]","ff2505000000"],
+    ["x86_call0.py",18,32,"intel","0","call 0","e800000000"],
+    ["x86_call5.py",17,32,"intel","2000","call 5","e800e0ffff"],
+    ["x86_call5.py",27,32,"intel","2000","call 5","e800e0ffff"],
+    ["x86_jmp_0x33_08.py",19,32,"intel","0","ljmp 0x33:08","ea08003000"],
+    ["x86_div0.py",21,32,"intel","0","jne 4014%0",null],
+    ["x86_div0.py",30,32,"intel","0","jne 4014/0",null],
+    ["x86_mem_size.py",17,32,"intel","0","add ptr ss:[eax + ebx], 0x777",null]
+  ],
+  "scope": {
+    "syntax": ["intel","att"],
+    "capstoneUnsupportedOptions": ["CS_MODE_X86_AMD","CS_OPT_SYNTAX_MASM","CS_OPT_SYNTAX_NOREGNAME","CS_OPT_SKIPDATA"],
+    "keystoneExcludedFamilies": ["NASM grammar or directives", "labels, relocations, or resolver callbacks", "multiple statements in assemble_one"],
+    "keystonePendingFiles": ["x86_call_label.py","x86_call_ptr_sym.py","x86_issue293.py","x86_label_arith.py","x86_lea_label.py","x86_lea_label_addr.py","x86_lea_three.py","x86_nasm.py","x86_nasm_directives.py","x86_special_insn.py"]
+  }
+}

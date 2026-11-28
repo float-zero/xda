@@ -1,0 +1,45 @@
+PseudoAddTPRel		add a0, a1, tp, %tprel_add(xda_external)
+PseudoCALL		call xda_external
+PseudoCALLReg		call s1, xda_external
+PseudoFLD	d	fld fa0, xda_external, a0
+PseudoFLH	zfh	flh fa0, xda_external, a0
+PseudoFLW	f	flw fa0, xda_external, a0
+PseudoFSD	d	fsd fa0, xda_external, a0
+PseudoFSH	zfh	fsh fa0, xda_external, a0
+PseudoFSW	f	fsw fa0, xda_external, a0
+PseudoJump		jump xda_external, s1
+PseudoLA		la a0, xda_external
+PseudoLAImm		la a0, 0x12345678
+PseudoLA_TLS_GD		la.tls.gd a0, xda_external
+PseudoLA_TLS_IE		la.tls.ie a0, xda_external
+PseudoLB		lb a0, xda_external
+PseudoLBU		lbu a0, xda_external
+PseudoLD		ld a0, xda_external
+PseudoLGA		lga a0, xda_external
+PseudoLH		lh a0, xda_external
+PseudoLHU		lhu a0, xda_external
+PseudoLI		li a0, 0x12345678
+PseudoLLA		lla a0, xda_external
+PseudoLLAImm		lla a0, 0x12345678
+PseudoLW		lw a0, xda_external
+PseudoLWU		lwu a0, xda_external
+PseudoSB		sb a0, xda_external, a1
+PseudoSD		sd a0, xda_external, a1
+PseudoSEXT_B		sext.b a0, a1
+PseudoSEXT_H		sext.h a0, a1
+PseudoSH		sh a0, xda_external, a1
+PseudoSW		sw a0, xda_external, a1
+PseudoTAIL		tail xda_external
+PseudoVMSGEU_VI	v	vmsgeu.vi v1, v2, 3
+PseudoVMSGEU_VX	v	vmsgeu.vx v1, v2, a0
+PseudoVMSGEU_VX_M	v	vmsgeu.vx v1, v2, a0, v0.t
+PseudoVMSGEU_VX_M_T	v	vmsgeu.vx v1, v2, a0, v0.t, v3
+PseudoVMSGE_VI	v	vmsge.vi v1, v2, 3
+PseudoVMSGE_VX	v	vmsge.vx v1, v2, a0
+PseudoVMSGE_VX_M	v	vmsge.vx v1, v2, a0, v0.t
+PseudoVMSGE_VX_M_T	v	vmsge.vx v1, v2, a0, v0.t, v3
+PseudoVMSLTU_VI	v	vmsltu.vi v1, v2, 3
+PseudoVMSLT_VI	v	vmslt.vi v1, v2, 3
+PseudoZEXT_H		zext.h a0, a1
+PseudoZEXT_W		zext.w a0, a1
+C_ADDI_NOP	c	c.addi x0, 1
